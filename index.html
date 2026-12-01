@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemie 9 · Lernseite · Masseerhalt und Energieumsatz</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#1b2a3a;--muted:#5b6b7c;--line:#d8e0ea;--accent:#0b6bcb;--accent-d:#084f96;--warn:#c2410c;--ok:#15803d;--bad:#b91c1c;--navy:#12304f;--teal:#0f766e;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:17px}
+header{background:var(--navy);color:#fff;padding:10px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{margin:0;font-size:1.25rem;user-select:none}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+button,select,input,textarea{font:inherit}
+button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px;color:var(--ink)}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent-d);font-weight:600}
+button.primary:hover:not(:disabled){background:var(--accent-d)}
+header button{background:transparent;color:#fff;border-color:#5d7fa3}
+#nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#nav button{padding:5px 10px;min-height:36px;font-size:.92rem}
+#nav button.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.step{display:none}
+.step.cur{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+h2{margin:0 0 8px;font-size:1.4rem;color:var(--navy)}
+h3{margin:14px 0 6px;font-size:1.1rem;color:var(--navy)}
+h3:first-child{margin-top:0}
+.lead{font-size:1.05rem}
+.goal{background:#eef5fd;border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.goal ul{margin:4px 0 0;padding-left:20px}
+.merke{background:#fff7ed;border-left:5px solid var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0 14px}
+.falle{background:#fef2f2;border-left:5px solid var(--bad);border-radius:8px;padding:10px 14px;margin:10px 0 14px}
+.falle b:first-child,.merke b:first-child{display:block;margin-bottom:2px}
+.hint{color:var(--muted);font-size:.92rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cols{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.cols>*{flex:1;min-width:260px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:5px 0;cursor:pointer;background:#fff}
+.opt input{margin-top:5px;transform:scale(1.25)}
+.opt.right{border-color:var(--ok);background:#ecfdf3}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.fb{margin-top:8px;font-size:.98rem}
+.fb.good{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.fb:empty{display:none}
+.tool{border-top:4px solid var(--teal)}
+.tool .num{display:inline-block;background:var(--teal);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-size:.95rem}
+.tool h3{margin-top:0}
+.scen{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.eq{font-family:Consolas,"Courier New",monospace;background:#f1f5f9;border-radius:6px;padding:3px 8px;display:inline-block}
+select.s{padding:6px 8px;border:2px solid #b8c4d2;border-radius:8px;background:#fff;max-width:100%}
+select.s.ok{border-color:var(--ok);background:#ecfdf3}
+select.s.no{border-color:var(--bad);background:#fef2f2}
+input.n{width:110px;padding:7px;border:2px solid #b8c4d2;border-radius:8px}
+input.n.ok{border-color:var(--ok);background:#ecfdf3}
+input.n.no{border-color:var(--bad);background:#fef2f2}
+textarea.long{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:8px}
+.cnt{font-size:.88rem;color:var(--muted)}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;cursor:pointer}
+label.chk input{transform:scale(1.3);margin-top:5px}
+.sol{display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:10px 14px;margin-top:10px}
+.sol.on{display:block}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin:8px 0}
+.pic{border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:center}
+.pic.sel{border-color:var(--accent);box-shadow:0 0 0 3px #bfdbfe}
+.pic.right{border-color:var(--ok);background:#ecfdf3}
+.pic.wrong{border-color:var(--bad);background:#fef2f2}
+.pic svg{width:100%;height:auto;display:block}
+.pic b{display:block;margin-bottom:2px}
+.vorher{max-width:300px}
+.vorher svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+svg.ed{width:100%;max-width:660px;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:2px solid #b8c4d2;border-radius:999px;padding:4px 12px;min-height:38px;background:#fff}
+.chip.sel{border-color:var(--accent);background:#dbeafe;font-weight:600}
+.chip.used{opacity:.4}
+.zone{cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px}
+.seg button.on{background:var(--navy);color:#fff}
+.vals{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}
+.vals div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.vals b{font-size:1.15rem}
+table.t{border-collapse:collapse;margin:6px 0;font-size:.97rem}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 12px;text-align:left;vertical-align:top}
+table.t th{background:#eef5fd}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#fff}
+.qcard .meta{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.qcard .qt{font-weight:600;margin-bottom:6px}
+.bar{height:12px;background:#e5eaf1;border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.barrow{display:flex;gap:10px;align-items:center;margin:5px 0;font-size:.95rem}
+.barrow span:first-child{width:230px}
+.score{font-size:1.5rem;font-weight:700;color:var(--navy)}
+.goalchk label{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.goalchk input{transform:scale(1.25);margin-top:5px}
+.modal{position:fixed;inset:0;background:rgba(10,25,45,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:680px;max-height:86vh;overflow:auto;padding:16px 20px}
+dl.gl dt{font-weight:700;margin-top:8px;color:var(--navy)}
+dl.gl dd{margin:0 0 4px}
+.next{margin-top:6px}
+#teachBar{display:none;background:#7c2d12;color:#fff;padding:6px 14px;gap:8px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+#teachBar.on{display:flex}
+#teachBar button{background:transparent;color:#fff;border-color:#fdba74;min-height:34px;padding:3px 10px;font-size:.9rem}
+@media(max-width:700px){table.t{display:block;overflow-x:auto;max-width:100%}table.t th,table.t td{padding:4px 6px;font-size:.9rem}header h1{font-size:1.1rem}.barrow span:first-child{width:140px}body{font-size:16px}main{padding:8px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title">Chemie 9 · Lernseite · Masseerhalt und Energieumsatz</h1><p>Vorbereitung auf den digitalen Leistungsnachweis · frei navigierbar · nichts wird gespeichert</p></div>
+  <button id="wsBtn">Wortspeicher</button>
+</header>
+<div id="teachBar"><b>Lehrermodus</b><button id="tSolve">Diesen Abschnitt lösen</button><button id="tQuiz">Testtrainer: alles richtig</button><button id="tOff">Lehrermodus beenden</button></div>
+<nav id="nav"></nav>
+<main>
+
+<!-- ===================== 0 START ===================== -->
+<section class="step" data-title="Start">
+  <div class="card">
+    <h2>Worum es geht</h2>
+    <p class="lead">Diese Seite baut auf deinen beiden digitalen Stunden auf (Hefteinträge <b>5.1–5.3</b> und <b>6, 6.1, 6.2</b>). Hier übst du nicht Auswendiglernen, sondern <b>Verstehen</b>: Du sagst Ergebnisse voraus, prüfst Teilchenbilder, liest Energiediagramme, planst Vergleichsversuche und beurteilst Aussagen. Genau das verlangt der Test.</p>
+    <div class="goal goalchk"><b>Ich kann …</b> <span class="hint">(hake ab, was du sicher kannst; am Ende des Testtrainers siehst du, wo du noch üben solltest)</span>
+      <div id="goals"></div>
+    </div>
+    <h3>So läuft der Leistungsnachweis</h3>
+    <ul>
+      <li>digital auf mebis im Safe Exam Browser, ca. 25 Minuten</li>
+      <li>Aufgabentypen: Begriffe in Lücken ziehen, Begriffe an ein Diagramm ziehen, Auswahllücken, Richtig/Falsch, kurze Rechnung, Teilchenbilder auswerten und <b>Freitext: eine Aussage beurteilen</b></li>
+      <li>Die Kontexte im Test sind <b>neu</b>. Wer nur Beispiele aus dem Heft auswendig kann, kommt nicht weit. Wer die Regeln dahinter versteht, schon.</li>
+    </ul>
+    <h3>So nutzt du die Seite</h3>
+    <ol>
+      <li><b>Masse</b> und <b>Energie</b>: kurz nachlesen, dann die Werkzeuge benutzen. Jedes Werkzeug erzeugt immer neue Aufgaben.</li>
+      <li><b>Wie im Test denken</b>: Vergleichsversuche planen und Aussagen beurteilen.</li>
+      <li><b>Testtrainer</b>: 20 gemischte Fragen wie in mebis, mit Auswertung. Mehrmals machen, die Fragen wechseln.</li>
+    </ol>
+    <p class="hint">Diese Seite speichert nichts. Wenn du sie neu lädst, beginnt alles von vorn.</p>
+    <button class="primary next" data-go="1">Los geht's: Masse</button>
+  </div>
+</section>
+
+<!-- ===================== 1 MASSE ===================== -->
+<section class="step" data-title="Masse">
+  <div class="card">
+    <h2>5 Erhaltung der Masse</h2>
+    <h3>5.1 Offene und geschlossene Systeme</h3>
+    <p>In einem <b>offenen System</b> können Stoffe, vor allem Gase, mit der Umgebung ausgetauscht werden. In einem <b>geschlossenen System</b> tritt kein Stoff ein oder aus (z. B. dicht verschlossenes Gefäß oder Luftballon über dem Kolben).</p>
+    <p>Was die Waage im offenen System zeigt, hängt davon ab, <b>in welche Richtung</b> Stoff die Grenze überquert:</p>
+    <table class="t"><tr><th>entweicht ein Gas?</th><th>wird ein Gas aus der Luft eingebaut?</th></tr>
+      <tr><td>Masse auf der Waage wird <b>kleiner</b><br><span class="hint">Holz, Kerze, Brausetablette</span></td><td>Masse auf der Waage wird <b>größer</b><br><span class="hint">Eisenwolle glüht, Sauerstoff wird gebunden</span></td></tr></table>
+    <h3>5.2 Satz von der Erhaltung der Masse (Lavoisier)</h3>
+    <p>Bei einer chemischen Reaktion im <b>geschlossenen System</b> ist die Gesamtmasse der Edukte <b>gleich</b> der Gesamtmasse der Produkte.</p>
+    <h3>5.3 Erklärung mit dem Atommodell (Dalton)</h3>
+    <p>Bei einer chemischen Reaktion werden Atome nur <b>umgruppiert</b>. Kein Atom verschwindet, keines kommt hinzu, jedes behält seine Masse. Deshalb bleibt die Gesamtmasse erhalten. Beispiel: 12 g Kohlenstoff + 32 g Sauerstoff → 44 g Kohlenstoffdioxid.</p>
+    <div class="merke"><b>Merke</b>Der Satz von der Erhaltung der Masse gilt <b>immer</b>. Im offenen System misst die Waage nur nicht alle beteiligten Stoffe mit.</div>
+    <div class="falle"><b>Stolperfallen</b>„Gase wiegen nichts“ – falsch, Gase haben eine Masse. · „Bei der Reaktion entstehen neue Atome“ – falsch, Atome werden nur umgruppiert. · „Wärme wird mitgewogen“ – falsch, Energie hat für die Waage keine messbare Masse.</div>
+  </div>
+
+  <div class="card tool" id="toolWaage">
+    <h3><span class="num">1</span>Waage-Vorhersage</h3>
+    <p class="hint">Sag voraus, was die Waage nach der Reaktion anzeigt, und begründe.</p>
+    <div class="scen" id="wScen"></div>
+    <div class="row">Die Anzeige der Waage <select class="s" id="wDir"></select></div>
+    <div class="row" style="margin-top:8px">weil <select class="s" id="wWhy"></select></div>
+    <div class="btns"><button class="primary" id="wCheck">Prüfen</button><button id="wSol">Lösung zeigen</button><button id="wNew">Neue Aufgabe</button></div>
+    <div class="fb" id="wFb"></div>
+  </div>
+
+  <div class="card tool" id="toolMasse">
+    <h3><span class="num">2</span>Massen berechnen</h3>
+    <p class="hint">Mal fehlt ein Edukt, mal ein Produkt, mal geht es um ein offenes Gefäß. Lies genau!</p>
+    <div class="scen" id="mScen"></div>
+    <div class="row"><span id="mAsk"></span> <input class="n" id="mIn" inputmode="decimal"> g</div>
+    <div class="btns"><button class="primary" id="mCheck">Prüfen</button><button id="mSol">Lösung zeigen</button><button id="mNew">Neue Aufgabe</button></div>
+    <div class="fb" id="mFb"></div>
+  </div>
+
+  <div class="card tool" id="toolTeil">
+    <h3><span class="num">3</span>Teilchenbilder prüfen</h3>
+    <p class="hint">Welches Bild zeigt die Teilchen nach der vollständigen Reaktion richtig? Danach erklärst du, was an einem falschen Bild nicht stimmt.</p>
+    <div class="scen"><b id="tEq"></b><div class="legend" id="tLeg" style="margin-top:6px"></div></div>
+    <div class="vorher" id="tVor"></div>
+    <div class="pics" id="tPics"></div>
+    <div id="tPart2" style="display:none">
+      <div class="row"><span id="tWhyQ"></span></div>
+      <div class="row" style="margin-top:6px"><select class="s" id="tWhy"></select></div>
+    </div>
+    <div class="btns"><button class="primary" id="tCheck">Prüfen</button><button id="tSol">Lösung zeigen</button><button id="tNew">Neue Aufgabe</button></div>
+    <div class="fb" id="tFb"></div>
+  </div>
+  <button class="primary next" data-go="2">Weiter: Energie</button>
+</section>
+
+<!-- ===================== 2 ENERGIE ===================== -->
+<section class="step" data-title="Energie">
+  <div class="card">
+    <h2>6 Energieumsatz und Katalyse</h2>
+    <h3>Exotherme und endotherme Reaktionen</h3>
+    <p>Jede chemische Reaktion ist mit einem <b>Stoffumsatz</b> und einem <b>Energieumsatz</b> verbunden. Jeder Stoff besitzt eine bestimmte <b>innere Energie E<sub>i</sub></b> (Einheit J bzw. kJ).</p>
+    <table class="t"><tr><th></th><th>exotherm</th><th>endotherm</th></tr>
+      <tr><td>Energie wird …</td><td>an die Umgebung <b>abgegeben</b></td><td>ständig aus der Umgebung <b>aufgenommen</b></td></tr>
+      <tr><td>innere Energie</td><td>E<sub>i</sub>(Edukte) &gt; E<sub>i</sub>(Produkte)</td><td>E<sub>i</sub>(Edukte) &lt; E<sub>i</sub>(Produkte)</td></tr>
+      <tr><td>ΔE<sub>i</sub> = E<sub>i</sub>(Produkte) − E<sub>i</sub>(Edukte)</td><td><b>negativ</b></td><td><b>positiv</b></td></tr>
+      <tr><td>Beispiele</td><td>Kupferchlorid + Zink, Verbrennungen</td><td>Diiodpentaoxid → Iod + Sauerstoff, Brausetablette in Wasser</td></tr></table>
+    <h3>6.1 Die Aktivierungsenergie</h3>
+    <p>Viele Reaktionen brauchen zum Start eine bestimmte Energiemenge, die <b>Aktivierungsenergie E<sub>A</sub></b> (Streichholz, Licht beim Chlorknallgas). Exotherme Reaktionen laufen danach von alleine weiter, weil die frei werdende Energie die nächsten Teilchen aktiviert. Im Energiediagramm reicht E<sub>A</sub> vom <b>Edukt-Niveau</b> bis zum <b>höchsten Punkt</b> der Kurve.</p>
+    <h3>6.2 Katalysierte Reaktionen</h3>
+    <p>Ein <b>Katalysator</b> senkt die Aktivierungsenergie. Er wird dabei weder verbraucht noch verändert und steht im Reaktionsschema <b>über dem Pfeil</b>. Die Reaktionsenergie ΔE<sub>i</sub> bleibt gleich. Beispiel: Wasserstoff + Sauerstoff → Wasser mit Platin. <b>Enzyme</b> sind Biokatalysatoren: Die Amylase im Mundspeichel spaltet Stärke in Malzzucker.</p>
+    <div class="falle"><b>Stolperfallen</b>„Man muss sie anzünden, also ist sie endotherm“ – falsch: Anzünden liefert nur die Aktivierungsenergie. Endotherm heißt: Es muss <b>ständig</b> Energie zugeführt werden. · „Mit Katalysator wird mehr (oder weniger) Energie frei“ – falsch: nur der Energieberg wird niedriger, Start- und Endniveau bleiben gleich.</div>
+  </div>
+
+  <div class="card tool" id="toolExo">
+    <h3><span class="num">4</span>Exotherm oder endotherm?</h3>
+    <p class="hint">Entscheide anhand der Beobachtung und gib das Vorzeichen von ΔE<sub>i</sub> an.</p>
+    <div class="scen" id="eScen"></div>
+    <div class="row">Die Reaktion ist <select class="s" id="eTyp"></select>, ΔE<sub>i</sub> ist <select class="s" id="eSig"></select>.</div>
+    <div class="btns"><button class="primary" id="eCheck">Prüfen</button><button id="eSol">Lösung zeigen</button><button id="eNew">Neue Aufgabe</button></div>
+    <div class="fb" id="eFb"></div>
+  </div>
+
+  <div class="card tool" id="toolDE">
+    <h3><span class="num">5</span>Reaktionsenergie berechnen</h3>
+    <p class="hint">ΔE<sub>i</sub> = E<sub>i</sub>(Produkte) − E<sub>i</sub>(Edukte). Achte auf das Vorzeichen!</p>
+    <div class="scen" id="dScen"></div>
+    <div class="row"><span id="dLab">ΔE<sub>i</sub> =</span> <input class="n" id="dIn" inputmode="decimal" placeholder="z. B. −120"> kJ, die Reaktion ist <select class="s" id="dTyp"></select></div>
+    <div class="btns"><button class="primary" id="dCheck">Prüfen</button><button id="dSol">Lösung zeigen</button><button id="dNew">Neue Aufgabe</button></div>
+    <div class="fb" id="dFb"></div>
+  </div>
+
+  <div class="card tool" id="toolBerg">
+    <h3><span class="num">6</span>Werkstatt: Der Energieberg</h3>
+    <p class="hint">Schalte um und beobachte, was sich ändert und was gleich bleibt. Beantworte danach die Fragen.</p>
+    <div class="row"><div class="seg" id="bTyp"><button data-v="exo" class="on">exotherm</button><button data-v="endo">endotherm</button></div>
+      <div class="seg" id="bKat"><button data-v="0" class="on">ohne Katalysator</button><button data-v="1">mit Katalysator</button></div></div>
+    <div id="bSvg" style="margin-top:10px"></div>
+    <div class="vals" id="bVals"></div>
+    <div id="bQs"></div>
+    <div class="btns"><button class="primary" id="bCheck">Prüfen</button><button id="bSol">Lösung zeigen</button></div>
+    <div class="fb" id="bFb"></div>
+  </div>
+
+  <div class="card tool" id="toolDia">
+    <h3><span class="num">7</span>Energiediagramm beschriften</h3>
+    <p class="hint">Tippe zuerst auf einen Begriff, dann auf das passende Feld im Diagramm. Nicht alle Begriffe werden gebraucht. Ein falsch belegtes Feld leerst du mit einem Tipp darauf.</p>
+    <div class="scen" id="gScen"></div>
+    <div class="chips" id="gChips"></div>
+    <div id="gSvg"></div>
+    <div class="btns"><button class="primary" id="gCheck">Prüfen</button><button id="gSol">Lösung zeigen</button><button id="gNew">Neues Diagramm</button></div>
+    <div class="fb" id="gFb"></div>
+  </div>
+  <button class="primary next" data-go="3">Weiter: Wie im Test denken</button>
+</section>
+
+<!-- ===================== 3 DENKEN ===================== -->
+<section class="step" data-title="Wie im Test denken">
+  <div class="card">
+    <h2>Wie im Test denken</h2>
+    <p>Im Test musst du nicht nur wissen, sondern <b>anwenden</b>: Einen Versuch so planen, dass er eine Vermutung wirklich prüft, und die Aussage einer Mitschülerin oder eines Mitschülers fachlich beurteilen.</p>
+    <div class="merke"><b>Vergleichsversuch (Variablenkontrolle)</b>Du veränderst genau <b>eine</b> Bedingung, nämlich die, um die es in der Vermutung geht. Alles andere bleibt gleich (gleiche Mengen, gleiche Temperatur, gleiche Zeit). Nur dann kannst du einen Unterschied eindeutig dieser einen Bedingung zuordnen.</div>
+  </div>
+
+  <div class="card tool" id="toolVgl">
+    <h3><span class="num">8</span>Vergleichsversuch planen</h3>
+    <div class="scen" id="vScen"></div>
+    <p><b>a)</b> Welcher Vergleichsversuch prüft die Vermutung?</p>
+    <div id="vA"></div>
+    <p><b>b)</b> Was beobachtest du im Vergleichsversuch, wenn die Vermutung stimmt?</p>
+    <div id="vB"></div>
+    <div class="btns"><button class="primary" id="vCheck">Prüfen</button><button id="vSol">Lösung zeigen</button><button id="vNew">Neue Aufgabe</button></div>
+    <div class="fb" id="vFb"></div>
+  </div>
+
+  <div class="card">
+    <h3>Aussagen beurteilen wie im Test</h3>
+    <p>So gehst du vor: <b>1.</b> Was stimmt an der Aussage? <b>2.</b> Was ist falsch, und warum (mit Fachbegriffen und Modell)? <b>3.</b> Klares Urteil am Ende. Schreib zuerst selbst, dann siehst du die Kriterien und eine Beispiellösung.</p>
+  </div>
+  <div id="beurteilen"></div>
+  <button class="primary next" data-go="4">Weiter: Testtrainer</button>
+</section>
+
+<!-- ===================== 4 TESTTRAINER ===================== -->
+<section class="step" data-title="Testtrainer">
+  <div class="card">
+    <h2>Testtrainer</h2>
+    <p>20 gemischte Fragen wie in mebis: Einfachauswahl, Mehrfachauswahl und Richtig/Falsch. Deine Antwort zählt sofort, ändern geht nicht. Am Ende siehst du, in welchem Bereich du noch üben solltest.</p>
+    <div class="row"><button class="primary" id="qStart">Testtrainer starten</button><span class="hint" id="qInfo"></span></div>
+  </div>
+  <div id="qHost"></div>
+  <div id="qRes"></div>
+</section>
+
+<!-- ===================== 5 MERKZETTEL ===================== -->
+<section class="step" data-title="Merkzettel">
+  <div class="card">
+    <h2>Merkzettel</h2>
+    <table class="t">
+      <tr><th>offenes System</th><td>Stoffaustausch mit der Umgebung möglich. Gas entweicht → Waage zeigt weniger. Gas wird eingebaut → Waage zeigt mehr.</td></tr>
+      <tr><th>geschlossenes System</th><td>kein Stoffaustausch. Die Gesamtmasse bleibt gleich (z. B. Luftballon über dem Kolben).</td></tr>
+      <tr><th>Erhaltung der Masse</th><td>m(Edukte) = m(Produkte), weil Atome nur umgruppiert werden (Dalton). Gilt bei jeder Reaktion.</td></tr>
+      <tr><th>Teilchenbild prüfen</th><td>1. Atome jeder Sorte vorher und nachher zählen. 2. Sind die richtigen Produkt-Teilchen gebaut? 3. Keine Atome einzeln „übrig“ lassen, wenn sie zu Teilchen gehören.</td></tr>
+      <tr><th>exotherm / endotherm</th><td>Energie wird abgegeben / ständig aufgenommen. ΔE<sub>i</sub> negativ / positiv.</td></tr>
+      <tr><th>ΔE<sub>i</sub></th><td>E<sub>i</sub>(Produkte) − E<sub>i</sub>(Edukte), Einheit kJ</td></tr>
+      <tr><th>Aktivierungsenergie E<sub>A</sub></th><td>Startenergie; vom Edukt-Niveau bis zum höchsten Punkt der Kurve. Haben exotherme und endotherme Reaktionen.</td></tr>
+      <tr><th>Katalysator</th><td>senkt E<sub>A</sub>, wird nicht verbraucht, ΔE<sub>i</sub> bleibt gleich, steht über dem Pfeil. Enzyme = Biokatalysatoren (Amylase).</td></tr>
+      <tr><th>Vergleichsversuch</th><td>genau eine Bedingung ändern, alles andere gleich lassen.</td></tr>
+      <tr><th>Aussage beurteilen</th><td>Was stimmt? Was ist falsch und warum? Klares Urteil.</td></tr>
+    </table>
+    <button id="wsBtn2">Wortspeicher öffnen</button>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="wsModal"><div class="box">
+  <h2>Wortspeicher</h2>
+  <dl class="gl" id="glossar"></dl>
+  <button class="primary" id="wsClose">Schließen</button>
+</div></div>
+
+<div class="modal" id="pinModal"><div class="box">
+  <h2>Lehrermodus</h2>
+  <p>Code eingeben:</p>
+  <input id="pinIn" class="n" style="width:200px" type="password" autocomplete="off">
+  <div class="fb bad" id="pinFb"></div>
+  <div class="btns"><button class="primary" id="pinOk">OK</button><button id="pinCancel">Abbrechen</button></div>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function rint(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function fmt(n){ var r = Math.round(n * 10) / 10; var s = (Math.abs(r - Math.round(r)) < 1e-9) ? String(Math.round(r)) : r.toFixed(1); return s.replace('.', ',').replace('-', '−'); }
+function fmtS(n){ return (n > 0 ? '+' : '') + fmt(n); }
+function parseNum(s){ s = String(s).trim().replace(/\s/g, '').replace(/kj$/i, '').replace(/g$/i, '').replace(',', '.').replace(/[−–]/g, '-'); if (s === '' || s === '-' || s === '+') return NaN; return Number(s); }
+function fb(id, ok, msg){ var e = $(id); e.className = 'fb ' + (ok ? 'good' : 'bad'); e.innerHTML = msg; }
+function clearFb(id){ var e = $(id); e.className = 'fb'; e.innerHTML = ''; }
+function fillSel(sel, opts){ sel.innerHTML = '<option value="">– bitte wählen –</option>' + opts.map(function(o, i){ return '<option value="' + i + '">' + o + '</option>'; }).join(''); sel.className = 's'; }
+function markSel(sel, ok){ sel.className = 's ' + (ok ? 'ok' : 'no'); }
+var TEACH = false, SOLVERS = {};
+function addSolver(sec, f){ (SOLVERS[sec] = SOLVERS[sec] || []).push(f); }
+
+/* ================= Navigation ================= */
+var steps = $$('.step'), cur = 0;
+function renderNav(){
+  $('nav').innerHTML = steps.map(function(s, k){ return '<button data-i="' + k + '" class="' + (k === cur ? 'cur' : '') + '">' + s.getAttribute('data-title') + '</button>'; }).join('');
+}
+function go(i){ cur = i; steps.forEach(function(s, k){ s.classList.toggle('cur', k === i); }); renderNav(); window.scrollTo(0, 0); }
+$('nav').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-i')); });
+$$('.next').forEach(function(b){ b.addEventListener('click', function(){ go(+b.getAttribute('data-go')); }); });
+
+/* ================= Lernziele ================= */
+var GOALS = [
+  'offene und geschlossene Systeme unterscheiden und vorhersagen, was die Waage anzeigt',
+  'den Satz von der Erhaltung der Masse mit dem Atommodell nach Dalton begründen',
+  'fehlende Massen mit dem Satz von der Erhaltung der Masse berechnen',
+  'Teilchenbilder prüfen: Atome zählen und Produkt-Teilchen erkennen',
+  'an Beobachtungen begründen, ob eine Reaktion exotherm oder endotherm ist, und ΔE<sub>i</sub> berechnen',
+  'Energiediagramme beschriften und deuten (Aktivierungsenergie, Reaktionsenergie, mit und ohne Katalysator)',
+  'erklären, was ein Katalysator verändert und was gleich bleibt',
+  'einen Vergleichsversuch planen, der genau eine Bedingung verändert',
+  'Aussagen von Mitschülern mit Fachbegriffen beurteilen'
+];
+$('goals').innerHTML = GOALS.map(function(g){ return '<label><input type="checkbox"> <span>' + g + '</span></label>'; }).join('');
+
+/* ================= Wortspeicher ================= */
+var GLOSSAR = [
+  ['offenes System', 'Stoffe (z. B. Gase) können mit der Umgebung ausgetauscht werden.'],
+  ['geschlossenes System', 'Kein Stoff tritt ein oder aus, z. B. dicht verschlossenes Gefäß oder Luftballon über dem Kolben.'],
+  ['Satz von der Erhaltung der Masse', 'Bei einer chemischen Reaktion im geschlossenen System ist die Gesamtmasse der Edukte gleich der Gesamtmasse der Produkte (Lavoisier).'],
+  ['Edukte / Produkte', 'Ausgangsstoffe einer Reaktion / Stoffe, die bei der Reaktion entstehen.'],
+  ['Atommodell nach Dalton', 'Stoffe bestehen aus Atomen. Atome eines Elements sind gleich; bei Reaktionen werden Atome nur umgruppiert.'],
+  ['Stoffumsatz / Energieumsatz', 'Bei jeder chemischen Reaktion entstehen neue Stoffe, und es wird Energie abgegeben oder aufgenommen.'],
+  ['innere Energie E<sub>i</sub>', 'Energie, die in einem Stoff steckt; Einheit J bzw. kJ.'],
+  ['exotherm', 'Energie wird an die Umgebung abgegeben; E<sub>i</sub>(Edukte) &gt; E<sub>i</sub>(Produkte); ΔE<sub>i</sub> negativ.'],
+  ['endotherm', 'Energie wird ständig aus der Umgebung aufgenommen; E<sub>i</sub>(Edukte) &lt; E<sub>i</sub>(Produkte); ΔE<sub>i</sub> positiv.'],
+  ['Reaktionsenergie ΔE<sub>i</sub>', 'ΔE<sub>i</sub> = E<sub>i</sub>(Produkte) − E<sub>i</sub>(Edukte).'],
+  ['Aktivierungsenergie E<sub>A</sub>', 'Energie, die zum Start einer Reaktion nötig ist; im Diagramm vom Edukt-Niveau bis zum höchsten Punkt.'],
+  ['Katalysator', 'Stoff, der die Aktivierungsenergie senkt, ohne verbraucht oder verändert zu werden; ΔE<sub>i</sub> bleibt gleich.'],
+  ['Enzym', 'Biokatalysator in Lebewesen, z. B. Amylase im Mundspeichel (spaltet Stärke in Malzzucker).'],
+  ['Vergleichsversuch', 'Versuch, bei dem genau eine Bedingung verändert wird und alle anderen gleich bleiben.']
+];
+$('glossar').innerHTML = GLOSSAR.map(function(g){ return '<dt>' + g[0] + '</dt><dd>' + g[1] + '</dd>'; }).join('');
+function openWs(){ $('wsModal').classList.add('on'); }
+$('wsBtn').addEventListener('click', openWs);
+$('wsBtn2').addEventListener('click', openWs);
+$('wsClose').addEventListener('click', function(){ $('wsModal').classList.remove('on'); });
+$('wsModal').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
+
+/* ================= Werkzeug 1: Waage-Vorhersage ================= */
+var WSCEN = [
+  ['Ein Stück Holz verbrennt vollständig zu Asche.', 'Dabei entstehen Kohlenstoffdioxid und Wasserdampf.', 'gas'],
+  ['Eine Kerze brennt eine Weile.', 'Das Kerzenwachs reagiert zu Kohlenstoffdioxid und Wasserdampf.', 'gas'],
+  ['Eine Brausetablette reagiert in einem Glas Wasser.', 'Citronensäure und Natron reagieren; dabei entsteht Kohlenstoffdioxid.', 'gas'],
+  ['Kalkstein wird stark erhitzt.', 'Dabei entstehen Branntkalk (fest) und Kohlenstoffdioxid.', 'gas'],
+  ['Holzkohle glüht in einer kleinen Grillschale.', 'Der Kohlenstoff reagiert mit Sauerstoff zu Kohlenstoffdioxid.', 'gas'],
+  ['Eisenwolle wird zum Glühen gebracht.', 'Das Eisen reagiert mit Sauerstoff zu festem Eisenoxid.', 'bind'],
+  ['Magnesiumpulver verbrennt in einem Tiegel; der weiße Rauch wird vollständig aufgefangen.', 'Das Magnesium reagiert mit Sauerstoff zu festem Magnesiumoxid.', 'bind'],
+  ['Ein Eisennagel rostet über mehrere Wochen.', 'Das Eisen reagiert mit Sauerstoff und Wasser aus der Luft zu festem Rost.', 'bind']
+];
+var WDIR = ['wird größer', 'wird kleiner', 'bleibt gleich'];
+var WWHY = ['ein gasförmiges Produkt aus dem Gefäß entweicht', 'Sauerstoff aus der Luft im Produkt gebunden wird',
+  'kein Stoff hinzukommt oder entweicht und die Atome nur umgruppiert werden', 'bei der Reaktion ein Teil der Atome zerstört wird',
+  'die frei werdende Wärme von der Waage mitgewogen wird'];
+var W = {};
+function wNew(){
+  var s = pick(WSCEN), closed = Math.random() < 0.4;
+  W = { s: s, closed: closed };
+  W.dir = closed ? 2 : (s[2] === 'gas' ? 1 : 0);
+  W.why = closed ? 2 : (s[2] === 'gas' ? 0 : 1);
+  $('wScen').innerHTML = '<b>' + s[0] + '</b> ' + s[1] + '<br>Versuchsaufbau: ' + (closed
+    ? 'Alles steht in einem <b>dicht verschlossenen Gefäß</b> auf der Waage. Die Luft im Gefäß reicht für die Reaktion.'
+    : 'Alles steht <b>offen</b> auf der Waage.');
+  fillSel($('wDir'), WDIR); fillSel($('wWhy'), WWHY); clearFb('wFb');
+}
+function wExplain(){
+  if (W.closed) return 'Im geschlossenen System kommt kein Stoff hinzu und keiner entweicht. Die Atome werden nur umgruppiert, deshalb bleibt die Gesamtmasse gleich.';
+  if (W.s[2] === 'gas') return 'Im offenen System entweicht das gasförmige Produkt in die Luft. Es wird nicht mehr mitgewogen, deshalb zeigt die Waage weniger an. Die Atome sind aber nicht verschwunden.';
+  return 'Im offenen System wird Sauerstoff aus der Luft im festen Produkt gebunden. Diese Atome kommen hinzu und werden mitgewogen, deshalb zeigt die Waage mehr an.';
+}
+$('wCheck').addEventListener('click', function(){
+  var d = $('wDir').value, w = $('wWhy').value;
+  if (d === '' || w === '') { fb('wFb', false, 'Wähle in beiden Feldern etwas aus.'); return; }
+  var okD = +d === W.dir, okW = +w === W.why; markSel($('wDir'), okD); markSel($('wWhy'), okW);
+  var extra = '';
+  if (+w === 3) extra = ' Atome werden bei chemischen Reaktionen nie zerstört, nur umgruppiert.';
+  if (+w === 4) extra = ' Wärme ist Energie und hat für die Waage keine messbare Masse.';
+  if (okD && okW) fb('wFb', true, 'Richtig! ' + wExplain());
+  else fb('wFb', false, (okD ? 'Die Richtung stimmt, aber die Begründung nicht.' : 'Das stimmt noch nicht.') + extra + ' Frag dich: Ist das System offen? Entweicht ein Gas oder wird eines eingebaut?');
+});
+function wSolve(){ $('wDir').value = W.dir; $('wWhy').value = W.why; markSel($('wDir'), true); markSel($('wWhy'), true); fb('wFb', true, 'Lösung: Die Anzeige ' + WDIR[W.dir] + ', weil ' + WWHY[W.why] + '. ' + wExplain()); }
+$('wSol').addEventListener('click', wSolve);
+$('wNew').addEventListener('click', wNew);
+addSolver(1, wSolve);
+
+/* ================= Werkzeug 2: Massen berechnen ================= */
+var MTPL = [
+  [[['Kohlenstoff', 12], ['Sauerstoff', 32]], [['Kohlenstoffdioxid', 44]]],
+  [[['Wasserstoff', 2], ['Sauerstoff', 16]], [['Wasser', 18]]],
+  [[['Eisen', 56], ['Schwefel', 32]], [['Eisensulfid', 88]]],
+  [[['Magnesium', 24], ['Sauerstoff', 16]], [['Magnesiumoxid', 40]]],
+  [[['Wasser', 18]], [['Wasserstoff', 2], ['Sauerstoff', 16]]],
+  [[['Zink', 65], ['Schwefel', 32]], [['Zinksulfid', 97]]]
+];
+var M = {};
+function mNew(){
+  $('mIn').value = ''; $('mIn').className = 'n'; clearFb('mFb');
+  if (Math.random() < 0.3) {
+    if (Math.random() < 0.5) {
+      var mt = rint(32, 45) / 10, mg = rint(1800, 2600) / 10, gas = rint(6, 14) / 10;
+      M = { ans: gas, sol: fmt(mt + mg) + ' g − ' + fmt(mt + mg - gas) + ' g = ' + fmt(gas) + ' g Kohlenstoffdioxid sind entwichen.' };
+      $('mScen').innerHTML = 'Ein <b>offenes</b> Glas mit Wasser und eine Brausetablette liegen zusammen auf der Waage: <b>' + fmt(mt + mg) + ' g</b>. Nach der Reaktion zeigt die Waage <b>' + fmt(mt + mg - gas) + ' g</b>.';
+      $('mAsk').textContent = 'Masse des entwichenen Gases:';
+    } else {
+      var me = rint(30, 80) / 10, ox = rint(8, 25) / 10;
+      M = { ans: ox, sol: fmt(me + ox) + ' g − ' + fmt(me) + ' g = ' + fmt(ox) + ' g Sauerstoff wurden aus der Luft gebunden.' };
+      $('mScen').innerHTML = '<b>' + fmt(me) + ' g</b> Eisenwolle glühen <b>offen</b> auf der Waage. Danach zeigt die Waage <b>' + fmt(me + ox) + ' g</b>.';
+      $('mAsk').textContent = 'Masse des gebundenen Sauerstoffs:';
+    }
+    return;
+  }
+  var t = pick(MTPL), k = pick([0.5, 1, 1.5, 2, 2.5, 3, 4]);
+  var all = t[0].map(function(x){ return [x[0], x[1] * k, 'E']; }).concat(t[1].map(function(x){ return [x[0], x[1] * k, 'P']; }));
+  var u = rint(0, all.length - 1);
+  function list(side){ return all.filter(function(x){ return x[2] === side; }).map(function(x){ return x === all[u] ? '<b>? g</b> ' + x[0] : '<b>' + fmt(x[1]) + ' g</b> ' + x[0]; }).join(' + '); }
+  var known = all.filter(function(x, i){ return i !== u; });
+  var sE = all.filter(function(x){ return x[2] === 'E'; }), sP = all.filter(function(x){ return x[2] === 'P'; });
+  var sum = function(a){ return a.reduce(function(s, x){ return s + x[1]; }, 0); };
+  var sol = 'Im geschlossenen System gilt m(Edukte) = m(Produkte): ' + sE.map(function(x){ return fmt(x[1]) + ' g'; }).join(' + ') + ' = ' + sP.map(function(x){ return fmt(x[1]) + ' g'; }).join(' + ') + '. Gesucht: <b>' + fmt(all[u][1]) + ' g ' + all[u][0] + '</b>.';
+  M = { ans: all[u][1], sol: sol };
+  $('mScen').innerHTML = 'In einem <b>dicht verschlossenen</b> Gefäß reagieren die Stoffe vollständig:<br><span class="eq">' + list('E') + ' → ' + list('P') + '</span>';
+  $('mAsk').textContent = 'Masse ' + all[u][0] + ':';
+  known = sum(known);
+}
+$('mCheck').addEventListener('click', function(){
+  var v = parseNum($('mIn').value);
+  if (isNaN(v)) { fb('mFb', false, 'Gib eine Zahl ein, z. B. 12,5'); return; }
+  var ok = Math.abs(v - M.ans) < 0.051; $('mIn').className = 'n ' + (ok ? 'ok' : 'no');
+  if (ok) fb('mFb', true, 'Richtig! ' + M.sol);
+  else fb('mFb', false, 'Noch nicht. Tipp: Stelle zuerst auf, welche Massen links (Edukte) und welche rechts (Produkte) stehen. Bei offenen Gefäßen: Was ist entwichen oder hinzugekommen?');
+});
+function mSolve(){ $('mIn').value = fmt(M.ans); $('mIn').className = 'n ok'; fb('mFb', true, 'Lösung: ' + M.sol); }
+$('mSol').addEventListener('click', mSolve);
+$('mNew').addEventListener('click', mNew);
+addSolver(1, mSolve);
+
+/* ================= Teilchenzeichnung (Dalton) ================= */
+var ATOM = { H: [7, '#ffffff', 'Wasserstoff'], O: [10, '#9aa5b1', 'Sauerstoff'], C: [10, '#3b4652', 'Kohlenstoff'], Cl: [10, '#a7d98b', 'Chlor'], N: [10, '#7fb3e6', 'Stickstoff'] };
+var MOL = {
+  H2: [['H', -6, 0], ['H', 6, 0]], O2: [['O', -9, 0], ['O', 9, 0]], Cl2: [['Cl', -9, 0], ['Cl', 9, 0]], N2: [['N', -9, 0], ['N', 9, 0]],
+  H2O: [['O', 0, -3], ['H', -11, 7], ['H', 11, 7]], HCl: [['Cl', 6, 0], ['H', -9, 0]], CO2: [['O', -18, 0], ['O', 18, 0], ['C', 0, 0]],
+  NH3: [['N', 0, 2], ['H', -13, 9], ['H', 13, 9], ['H', 0, -13]],
+  C: [['C', 0, 0]], H: [['H', 0, 0]], O: [['O', 0, 0]], Cl: [['Cl', 0, 0]], N: [['N', 0, 0]]
+};
+function atomSVG(el, x, y){ var a = ATOM[el]; return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + a[0] + '" fill="' + a[1] + '" stroke="#1b2a3a" stroke-width="1.3"/>'; }
+function molSVG(key, x, y, rot){
+  var c = Math.cos(rot * Math.PI / 180), s = Math.sin(rot * Math.PI / 180);
+  return MOL[key].map(function(a){ return atomSVG(a[0], x + a[1] * c - a[2] * s, y + a[1] * s + a[2] * c); }).join('');
+}
+function expand(dict){ var out = []; Object.keys(dict).forEach(function(k){ for (var i = 0; i < dict[k]; i++) out.push(k); }); return out; }
+function countAtoms(dict){ var c = {}; Object.keys(dict).forEach(function(k){ MOL[k].forEach(function(a){ c[a[0]] = (c[a[0]] || 0) + dict[k]; }); }); return c; }
+function boxSVG(dict, rows){
+  var list = shuffle(expand(dict)), n = list.length, cols = n > 9 ? 5 : (n > 6 ? 4 : 3), Wd = 200, cw = Wd / cols, ch = 44;
+  rows = Math.max(rows || 0, Math.ceil(n / cols));
+  var Hh = rows * ch + 12, h = '<svg viewBox="0 0 ' + Wd + ' ' + Hh + '" xmlns="http://www.w3.org/2000/svg">';
+  list.forEach(function(k, i){
+    var cx = (i % cols) * cw + cw / 2 + rint(-3, 3), cy = Math.floor(i / cols) * ch + ch / 2 + 6 + rint(-3, 3);
+    h += molSVG(k, cx, cy, MOL[k].length > 1 ? pick([0, -20, 20, 0]) : 0);
+  });
+  return h + '</svg>';
+}
+function rowsNeeded(dict){ var n = expand(dict).length, cols = n > 9 ? 5 : (n > 6 ? 4 : 3); return Math.ceil(n / cols); }
+
+/* ================= Werkzeug 3: Teilchenbilder ================= */
+var RX = [
+  { eq: 'Wasserstoff + Sauerstoff → Wasser', bef: { H2: 4, O2: 2 }, aft: { H2O: 4 }, info: 'Wasser-Teilchen: 1 O-Atom und 2 H-Atome' },
+  { eq: 'Wasserstoff + Chlor → Chlorwasserstoff', bef: { H2: 3, Cl2: 3 }, aft: { HCl: 6 }, info: 'Chlorwasserstoff-Teilchen: 1 H-Atom und 1 Cl-Atom' },
+  { eq: 'Kohlenstoff + Sauerstoff → Kohlenstoffdioxid', bef: { C: 3, O2: 3 }, aft: { CO2: 3 }, info: 'Kohlenstoffdioxid-Teilchen: 1 C-Atom und 2 O-Atome' },
+  { eq: 'Stickstoff + Wasserstoff → Ammoniak', bef: { N2: 1, H2: 3 }, aft: { NH3: 2 }, info: 'Ammoniak-Teilchen: 1 N-Atom und 3 H-Atome' },
+  { eq: 'Wasser → Wasserstoff + Sauerstoff', bef: { H2O: 4 }, aft: { H2: 4, O2: 2 }, info: 'Wasserstoff- und Sauerstoff-Teilchen: je 2 gleiche Atome' }
+];
+var TWHY = ['Es sind mehr Atome als vorher vorhanden.', 'Es sind weniger Atome als vorher vorhanden.',
+  'Die Atome liegen einzeln vor statt in Produkt-Teilchen.', 'Es sind keine neuen Teilchen (Produkte) entstanden.'];
+var TYPEWHY = { zuviel: 0, zuwenig: 1, einzeln: 2, gleich: 3 };
+var T = {};
+function variant(rx, type){
+  var d = JSON.parse(JSON.stringify(rx.aft)), first = Object.keys(d)[0];
+  if (type === 'zuviel') d[first] += 1;
+  if (type === 'zuwenig') { if (d[first] > 1) d[first] -= 1; else { var ks = Object.keys(d); d[ks[ks.length - 1]] -= 1; } }
+  if (type === 'einzeln') { d = {}; var c = countAtoms(rx.bef); Object.keys(c).forEach(function(el){ d[el] = c[el]; }); }
+  if (type === 'gleich') d = JSON.parse(JSON.stringify(rx.bef));
+  Object.keys(d).forEach(function(k){ if (!d[k]) delete d[k]; });
+  return d;
+}
+function tNew(){
+  var rx = pick(RX);
+  var types = ['ok'].concat(shuffle(['zuviel', 'zuwenig', 'einzeln', 'gleich']).slice(0, 3));
+  var opts = shuffle(types).map(function(tp){ return { tp: tp, d: tp === 'ok' ? rx.aft : variant(rx, tp) }; });
+  var rows = Math.max.apply(null, opts.map(function(o){ return rowsNeeded(o.d); }));
+  T = { rx: rx, opts: opts, sel: -1 };
+  var wrong = opts.map(function(o, i){ return i; }).filter(function(i){ return opts[i].tp !== 'ok'; });
+  T.ask = pick(wrong);
+  $('tEq').textContent = rx.eq + ' (vollständige Reaktion)';
+  var els = Object.keys(countAtoms(rx.bef));
+  $('tLeg').innerHTML = els.map(function(el){ return '<span><svg width="24" height="24" viewBox="0 0 24 24">' + atomSVG(el, 12, 12) + '</svg>' + ATOM[el][2] + '-Atom</span>'; }).join('') + '<span>' + rx.info + '</span>';
+  $('tVor').innerHTML = '<b>vorher</b>' + boxSVG(rx.bef, rowsNeeded(rx.bef));
+  $('tPics').innerHTML = opts.map(function(o, i){ return '<div class="pic" data-i="' + i + '"><b>Bild ' + 'ABCD'[i] + '</b>' + boxSVG(o.d, rows) + '</div>'; }).join('');
+  $('tWhyQ').innerHTML = 'Was stimmt an <b>Bild ' + 'ABCD'[T.ask] + '</b> nicht?';
+  fillSel($('tWhy'), TWHY); $('tPart2').style.display = 'block'; clearFb('tFb');
+}
+$('tPics').addEventListener('click', function(e){
+  var p = e.target.closest('.pic'); if (!p) return;
+  T.sel = +p.getAttribute('data-i');
+  $$('.pic', $('tPics')).forEach(function(x, i){ x.className = 'pic' + (i === T.sel ? ' sel' : ''); });
+});
+function atomText(c){ return Object.keys(c).map(function(el){ return c[el] + ' ' + el; }).join(', '); }
+$('tCheck').addEventListener('click', function(){
+  if (T.sel < 0 || $('tWhy').value === '') { fb('tFb', false, 'Wähle ein Bild aus und beantworte die Frage darunter.'); return; }
+  var okPic = T.opts[T.sel].tp === 'ok', okWhy = +$('tWhy').value === TYPEWHY[T.opts[T.ask].tp];
+  $$('.pic', $('tPics')).forEach(function(x, i){ x.className = 'pic' + (i === T.sel ? (okPic ? ' right' : ' wrong') : ''); });
+  markSel($('tWhy'), okWhy);
+  var c = countAtoms(T.rx.bef), msg = 'Vorher: ' + atomText(c) + '. ';
+  if (!okPic) {
+    var tp = T.opts[T.sel].tp;
+    msg += { zuviel: 'In deinem Bild sind mehr Atome als vorher. Atome kommen nicht hinzu.', zuwenig: 'In deinem Bild fehlen Atome. Atome verschwinden nicht.', einzeln: 'In deinem Bild liegen die Atome einzeln vor. Die Atome müssen zu den Produkt-Teilchen verbunden sein.', gleich: 'In deinem Bild sind noch die Edukt-Teilchen zu sehen. Bei der vollständigen Reaktion entstehen neue Teilchen.' }[tp];
+  }
+  if (okPic && okWhy) fb('tFb', true, 'Richtig! ' + msg + 'Im richtigen Bild sind genau diese Atome zu den Produkt-Teilchen umgruppiert.');
+  else fb('tFb', false, msg + (okPic ? ' Das Bild stimmt, aber die Begründung zu Bild ' + 'ABCD'[T.ask] + ' nicht. Zähle dort die Atome und schau, ob Produkt-Teilchen gebaut sind.' : ''));
+});
+function tSolve(){
+  var ok = T.opts.map(function(o){ return o.tp; }).indexOf('ok'); T.sel = ok;
+  $$('.pic', $('tPics')).forEach(function(x, i){ x.className = 'pic' + (i === ok ? ' right' : ''); });
+  $('tWhy').value = TYPEWHY[T.opts[T.ask].tp]; markSel($('tWhy'), true);
+  fb('tFb', true, 'Lösung: Bild ' + 'ABCD'[ok] + '. Bild ' + 'ABCD'[T.ask] + ': ' + TWHY[TYPEWHY[T.opts[T.ask].tp]] + ' Vorher: ' + atomText(countAtoms(T.rx.bef)) + '.');
+}
+$('tSol').addEventListener('click', tSolve);
+$('tNew').addEventListener('click', tNew);
+addSolver(1, tSolve);
+
+/* ================= Werkzeug 4: exotherm / endotherm ================= */
+var EX = [
+  ['Ein Teelicht brennt. Die Luft über der Flamme wird heiß.', 0],
+  ['Eine Brausetablette reagiert in Wasser. Das Wasser wird kälter als im Vergleichsglas.', 1],
+  ['Zinkpulver wird in Kupferchlorid-Lösung gegeben. Die Lösung erwärmt sich deutlich.', 0],
+  ['Diiodpentaoxid zerfällt nur, solange es erhitzt wird. Nimmt man den Brenner weg, hört die Reaktion auf.', 1],
+  ['Im Hofmann\'schen Wasserzersetzer entstehen Wasserstoff und Sauerstoff, aber nur solange Strom fließt.', 1],
+  ['Ein Gemisch aus Wasserstoff und Sauerstoff wird gezündet und explodiert mit lautem Knall.', 0],
+  ['Ein Streichholz wird angerieben und brennt danach von alleine ab.', 0],
+  ['Kalkstein gibt nur dann Kohlenstoffdioxid ab, wenn er ständig stark erhitzt wird.', 1],
+  ['Pflanzen bauen bei der Fotosynthese Traubenzucker auf, aber nur, solange Licht auf sie fällt.', 1],
+  ['Eisenwolle glüht an der Luft weiter, nachdem man den Brenner entfernt hat.', 0],
+  ['Chlorknallgas explodiert, sobald helles Licht darauf fällt.', 0]
+];
+var E = {};
+function eNew(){ var s = pick(EX); E = { s: s }; $('eScen').textContent = s[0]; fillSel($('eTyp'), ['exotherm', 'endotherm']); fillSel($('eSig'), ['negativ', 'positiv']); clearFb('eFb'); }
+function eExplain(){
+  return E.s[1] === 0
+    ? 'Exotherm: Energie wird an die Umgebung abgegeben, E<sub>i</sub>(Edukte) &gt; E<sub>i</sub>(Produkte), also ist ΔE<sub>i</sub> negativ. Anzünden oder Licht liefert dabei nur die Aktivierungsenergie.'
+    : 'Endotherm: Die Reaktion läuft nur, solange ständig Energie zugeführt wird. E<sub>i</sub>(Edukte) &lt; E<sub>i</sub>(Produkte), also ist ΔE<sub>i</sub> positiv.';
+}
+$('eCheck').addEventListener('click', function(){
+  var t = $('eTyp').value, s = $('eSig').value;
+  if (t === '' || s === '') { fb('eFb', false, 'Wähle in beiden Feldern etwas aus.'); return; }
+  var okT = +t === E.s[1], okS = +s === E.s[1]; markSel($('eTyp'), okT); markSel($('eSig'), okS);
+  if (okT && okS) fb('eFb', true, 'Richtig! ' + eExplain());
+  else if (okT) fb('eFb', false, 'Der Typ stimmt, das Vorzeichen nicht. Denk an ΔE<sub>i</sub> = E<sub>i</sub>(Produkte) − E<sub>i</sub>(Edukte).');
+  else fb('eFb', false, 'Noch nicht. Frag dich: Wird Energie abgegeben, oder muss sie <b>ständig</b> zugeführt werden? Ein Start mit Streichholz, Funke oder Licht allein macht eine Reaktion nicht endotherm.');
+});
+function eSolve(){ $('eTyp').value = E.s[1]; $('eSig').value = E.s[1]; markSel($('eTyp'), true); markSel($('eSig'), true); fb('eFb', true, 'Lösung: ' + eExplain()); }
+$('eSol').addEventListener('click', eSolve);
+$('eNew').addEventListener('click', eNew);
+addSolver(2, eSolve);
+
+/* ================= Werkzeug 5: ΔEi berechnen ================= */
+var D = {};
+function dNew(){
+  var ed = rint(10, 60) * 10, de = rint(4, 30) * 10 * (Math.random() < 0.5 ? -1 : 1), pr = ed + de;
+  if (pr <= 0) { pr = ed + Math.abs(de); de = Math.abs(de); }
+  var mode = Math.random() < 0.6 ? 'de' : 'pr';
+  D = { ed: ed, pr: pr, de: de, mode: mode, typ: de < 0 ? 0 : 1 };
+  if (mode === 'de') {
+    $('dScen').innerHTML = 'E<sub>i</sub>(Edukte) = <b>' + ed + ' kJ</b>, E<sub>i</sub>(Produkte) = <b>' + pr + ' kJ</b>. Berechne ΔE<sub>i</sub>.';
+    $('dLab').innerHTML = 'ΔE<sub>i</sub> =';
+  } else {
+    $('dScen').innerHTML = 'E<sub>i</sub>(Edukte) = <b>' + ed + ' kJ</b>, ΔE<sub>i</sub> = <b>' + fmtS(de) + ' kJ</b>. Berechne E<sub>i</sub>(Produkte).';
+    $('dLab').innerHTML = 'E<sub>i</sub>(Produkte) =';
+  }
+  $('dIn').value = ''; $('dIn').className = 'n'; fillSel($('dTyp'), ['exotherm', 'endotherm']); clearFb('dFb');
+}
+function dSolText(){ return D.mode === 'de'
+  ? 'ΔE<sub>i</sub> = ' + D.pr + ' kJ − ' + D.ed + ' kJ = <b>' + fmtS(D.de) + ' kJ</b>, also ' + (D.typ ? 'endotherm' : 'exotherm') + '.'
+  : 'E<sub>i</sub>(Produkte) = ' + D.ed + ' kJ ' + (D.de < 0 ? '− ' + Math.abs(D.de) : '+ ' + D.de) + ' kJ = <b>' + D.pr + ' kJ</b>; ΔE<sub>i</sub> ist ' + (D.typ ? 'positiv, also endotherm' : 'negativ, also exotherm') + '.'; }
+$('dCheck').addEventListener('click', function(){
+  var v = parseNum($('dIn').value), t = $('dTyp').value;
+  if (isNaN(v) || t === '') { fb('dFb', false, 'Gib eine Zahl ein und wähle exotherm oder endotherm.'); return; }
+  var target = D.mode === 'de' ? D.de : D.pr, okV = Math.abs(v - target) < 0.5, okT = +t === D.typ;
+  $('dIn').className = 'n ' + (okV ? 'ok' : 'no'); markSel($('dTyp'), okT);
+  if (okV && okT) fb('dFb', true, 'Richtig! ' + dSolText());
+  else if (D.mode === 'de' && Math.abs(v + target) < 0.5) fb('dFb', false, 'Der Betrag stimmt, aber das Vorzeichen nicht. Rechne Produkte minus Edukte.');
+  else fb('dFb', false, 'Noch nicht. ΔE<sub>i</sub> = E<sub>i</sub>(Produkte) − E<sub>i</sub>(Edukte). Negativ heißt exotherm, positiv heißt endotherm.');
+});
+function dSolve(){ $('dIn').value = fmt(D.mode === 'de' ? D.de : D.pr); $('dIn').className = 'n ok'; $('dTyp').value = D.typ; markSel($('dTyp'), true); fb('dFb', true, 'Lösung: ' + dSolText()); }
+$('dSol').addEventListener('click', dSolve);
+$('dNew').addEventListener('click', dNew);
+addSolver(2, dSolve);
+
+/* ================= Energiediagramm zeichnen ================= */
+function arrow(x, y1, y2, col){
+  var dir = y2 < y1 ? -1 : 1, tip = y2, base = y2 - dir * 10;
+  return '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + base + '" stroke="' + col + '" stroke-width="3"/>' +
+    '<polygon points="' + (x - 6) + ',' + base + ' ' + (x + 6) + ',' + base + ' ' + x + ',' + tip + '" fill="' + col + '"/>';
+}
+function curvePath(yE, yP, pk){
+  var d = 'M80,' + yE + ' L190,' + yE;
+  for (var x = 190; x <= 410; x += 5) {
+    var y = x <= 300 ? yE + (pk - yE) * (1 - Math.cos(Math.PI * (x - 190) / 110)) / 2 : pk + (yP - pk) * (1 - Math.cos(Math.PI * (x - 300) / 110)) / 2;
+    d += ' L' + x + ',' + y.toFixed(1);
+  }
+  return d + ' L600,' + yP;
+}
+/* o: exo, cat, eaFor ('ohne'|'mit'), catStyle ('dash'|'solid'), zones(bool), labels(bool) */
+function drawE(o){
+  var yE = o.exo ? 170 : 235, yP = o.exo ? 255 : 140, pk = 60, pkC = o.exo ? 115 : 105;
+  var navy = '#12304f', teal = '#0f766e';
+  var styNo = o.catStyle === 'solid' ? 'stroke-dasharray="9 6"' : '', styCat = o.catStyle === 'solid' ? '' : 'stroke-dasharray="9 6"';
+  var s = '<svg class="ed" viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">';
+  s += '<line x1="50" y1="305" x2="50" y2="22" stroke="#1b2a3a" stroke-width="2"/><polygon points="44,30 56,30 50,16" fill="#1b2a3a"/>';
+  s += '<line x1="50" y1="305" x2="640" y2="305" stroke="#1b2a3a" stroke-width="2"/><polygon points="636,299 636,311 650,305" fill="#1b2a3a"/>';
+  s += '<text x="645" y="325" font-size="13" text-anchor="end" fill="#1b2a3a">Reaktionsverlauf</text>';
+  s += '<line x1="80" y1="' + yE + '" x2="640" y2="' + yE + '" stroke="#9aa5b1" stroke-dasharray="4 4"/>';
+  s += '<line x1="380" y1="' + yP + '" x2="640" y2="' + yP + '" stroke="#9aa5b1" stroke-dasharray="4 4"/>';
+  s += '<path d="' + curvePath(yE, yP, pk) + '" fill="none" stroke="' + navy + '" stroke-width="3" ' + styNo + '/>';
+  if (o.cat) s += '<path d="' + curvePath(yE, yP, pkC) + '" fill="none" stroke="' + teal + '" stroke-width="3" ' + styCat + '/>';
+  var top = (o.cat && o.eaFor === 'mit') ? pkC : pk;
+  s += '<line x1="228" y1="' + top + '" x2="330" y2="' + top + '" stroke="#c2410c" stroke-dasharray="3 3"/>';
+  s += arrow(245, yE, top, '#c2410c');
+  s += arrow(470, yE, yP, '#1d4ed8');
+  var Z = [];
+  if (o.cat) {
+    s += '<line x1="440" y1="30" x2="490" y2="30" stroke="' + navy + '" stroke-width="3" ' + styNo + '/>';
+    s += '<line x1="440" y1="64" x2="490" y2="64" stroke="' + teal + '" stroke-width="3" ' + styCat + '/>';
+    Z.push(['ln', 500, 16], ['lc', 500, 50]);
+  }
+  var mEA = (yE + top) / 2, mDE = (yE + yP) / 2;
+  Z.push(['y', 58, 22], ['ea', 88, mEA - 14], ['ed', 88, yE + 8], ['pr', 420, o.exo ? yP + 8 : yP - 38], ['de', 482, mDE - 14]);
+  if (o.zones) {
+    Z.forEach(function(z){
+      s += '<g class="zone" data-z="' + z[0] + '"><rect x="' + z[1] + '" y="' + z[2] + '" width="150" height="28" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.5"/>' +
+        '<text x="' + (z[1] + 75) + '" y="' + (z[2] + 19) + '" font-size="13" text-anchor="middle" fill="#1b2a3a"></text></g>';
+    });
+  }
+  if (o.labels) {
+    var L = o.labels;
+    s += '<text x="58" y="40" font-size="14" fill="#1b2a3a">innere Energie E<tspan font-size="10" dy="3">i</tspan></text>';
+    s += '<text x="92" y="' + (yE + 24) + '" font-size="14" fill="#1b2a3a">Edukte ' + L.ed + '</text>';
+    s += '<text x="424" y="' + (o.exo ? yP + 24 : yP - 14) + '" font-size="14" fill="#1b2a3a">Produkte ' + L.pr + '</text>';
+    s += '<text x="228" y="' + (mEA + 5) + '" font-size="14" fill="#c2410c" text-anchor="end">E<tspan font-size="10" dy="3">A</tspan><tspan dy="-3"> = ' + L.ea + '</tspan></text>';
+    s += '<text x="482" y="' + (mDE + 5) + '" font-size="14" fill="#1d4ed8">ΔE<tspan font-size="10" dy="3">i</tspan><tspan dy="-3"> = ' + L.de + '</tspan></text>';
+    if (o.cat) s += '<text x="500" y="35" font-size="13" fill="#1b2a3a">ohne Katalysator</text><text x="500" y="69" font-size="13" fill="#1b2a3a">mit Katalysator</text>';
+  }
+  return s + '</svg>';
+}
+
+/* ================= Werkzeug 6: Energieberg ================= */
+var BV = { exo: { ed: 300, pr: 180, pk: 520, pkC: 400 }, endo: { ed: 200, pr: 330, pk: 480, pkC: 380 } };
+var B = { typ: 'exo', kat: 0 };
+function bDraw(){
+  var v = BV[B.typ], ea = (B.kat ? v.pkC : v.pk) - v.ed, de = v.pr - v.ed;
+  $('bSvg').innerHTML = drawE({ exo: B.typ === 'exo', cat: !!B.kat, eaFor: 'mit', catStyle: 'dash', labels: { ed: v.ed + ' kJ', pr: v.pr + ' kJ', ea: ea + ' kJ', de: fmtS(de) + ' kJ' } });
+  $('bVals').innerHTML = '<div>Aktivierungsenergie E<sub>A</sub><br><b>' + ea + ' kJ</b></div><div>Reaktionsenergie ΔE<sub>i</sub><br><b>' + fmtS(de) + ' kJ</b></div><div>E<sub>i</sub>(Edukte) → E<sub>i</sub>(Produkte)<br><b>' + v.ed + ' kJ → ' + v.pr + ' kJ</b></div>';
+}
+function segInit(id, key){
+  $(id).addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    $$('button', $(id)).forEach(function(x){ x.classList.toggle('on', x === b); });
+    B[key] = key === 'kat' ? +b.getAttribute('data-v') : b.getAttribute('data-v'); bDraw();
+  });
+}
+segInit('bTyp', 'typ'); segInit('bKat', 'kat');
+var BQ = [
+  ['Schalte den Katalysator ein und aus. Die Aktivierungsenergie wird durch den Katalysator …', ['kleiner', 'größer', 'nicht verändert'], 0],
+  ['Die Reaktionsenergie ΔE<sub>i</sub> wird durch den Katalysator …', ['nicht verändert', 'kleiner', 'größer'], 0],
+  ['Bei der endothermen Reaktion liegen die Produkte im Diagramm …', ['höher als die Edukte', 'tiefer als die Edukte', 'genauso hoch wie die Edukte'], 0],
+  ['Auch die endotherme Reaktion hat einen Energieberg, also eine Aktivierungsenergie. Diese Aussage …', ['stimmt', 'stimmt nicht'], 0]
+];
+$('bQs').innerHTML = BQ.map(function(q, i){ return '<div class="scen"><div>' + (i + 1) + '. ' + q[0] + '</div><select class="s" id="bq' + i + '"></select></div>'; }).join('');
+function bReset(){ BQ.forEach(function(q, i){ fillSel($('bq' + i), q[1]); }); clearFb('bFb'); }
+$('bCheck').addEventListener('click', function(){
+  var all = true, n = 0;
+  BQ.forEach(function(q, i){ var v = $('bq' + i).value; if (v === '') { all = false; return; } var ok = +v === q[2]; markSel($('bq' + i), ok); if (ok) n++; });
+  if (!all) { fb('bFb', false, 'Beantworte alle vier Fragen.'); return; }
+  if (n === BQ.length) fb('bFb', true, 'Alles richtig! Der Katalysator macht nur den Energieberg niedriger. Edukt- und Produkt-Niveau, also auch ΔE<sub>i</sub>, bleiben gleich.');
+  else fb('bFb', false, n + ' von ' + BQ.length + ' richtig. Schau dir die Zahlen unter dem Diagramm an, während du umschaltest.');
+});
+function bSolve(){ BQ.forEach(function(q, i){ $('bq' + i).value = q[2]; markSel($('bq' + i), true); }); fb('bFb', true, 'Lösung: kleiner · nicht verändert · höher als die Edukte · stimmt.'); }
+$('bSol').addEventListener('click', bSolve);
+addSolver(2, bSolve);
+
+/* ================= Werkzeug 7: Diagramm beschriften ================= */
+var GL = { y: 'innere Energie', ed: 'Edukte', pr: 'Produkte', ea: 'Aktivierungsenergie', de: 'Reaktionsenergie', ln: 'ohne Katalysator', lc: 'mit Katalysator' };
+var G = {};
+function gNew(){
+  var o = { exo: Math.random() < 0.6, cat: Math.random() < 0.75, catStyle: pick(['dash', 'solid']), zones: true };
+  o.eaFor = o.cat ? pick(['ohne', 'mit']) : 'ohne';
+  var need = ['y', 'ed', 'pr', 'ea', 'de'].concat(o.cat ? ['ln', 'lc'] : []);
+  var dis = shuffle(['Temperatur', 'Zeit', 'Masse']).slice(0, 2);
+  G = { o: o, need: need, place: {}, sel: null, chips: shuffle(need.map(function(k){ return GL[k]; }).concat(dis)) };
+  $('gScen').innerHTML = o.cat ? 'Das Diagramm zeigt dieselbe Reaktion <b>ohne</b> und <b>mit</b> Katalysator. Beschrifte auch die beiden Linien der Legende (oben rechts).' : 'Das Diagramm zeigt eine Reaktion ohne Katalysator.';
+  $('gSvg').innerHTML = drawE(o);
+  gChips(); clearFb('gFb');
+}
+function gChips(){
+  var used = Object.keys(G.place).map(function(k){ return G.place[k]; });
+  $('gChips').innerHTML = G.chips.map(function(c){ return '<button class="chip' + (G.sel === c ? ' sel' : '') + (used.indexOf(c) >= 0 ? ' used' : '') + '" data-c="' + c + '">' + c + '</button>'; }).join('');
+  $$('.zone', $('gSvg')).forEach(function(z){
+    var k = z.getAttribute('data-z'); z.querySelector('text').textContent = G.place[k] || '';
+    var r = z.querySelector('rect'); r.setAttribute('stroke', G.place[k] ? '#0b6bcb' : '#94a3b8'); r.setAttribute('fill', G.place[k] ? '#eef5fd' : '#f8fafc');
+  });
+}
+$('gChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if (!b) return; var c = b.getAttribute('data-c');
+  var usedAt = Object.keys(G.place).filter(function(k){ return G.place[k] === c; });
+  if (usedAt.length) delete G.place[usedAt[0]];
+  G.sel = G.sel === c ? null : c; gChips();
+});
+$('gSvg').addEventListener('click', function(e){
+  var z = e.target.closest('.zone'); if (!z) return; var k = z.getAttribute('data-z');
+  if (G.sel) { G.place[k] = G.sel; G.sel = null; } else if (G.place[k]) delete G.place[k];
+  gChips();
+});
+function gTruth(k){
+  if (k === 'ea') return GL.ea;
+  if (k === 'ln' || k === 'lc') return GL[k];
+  return GL[k];
+}
+$('gCheck').addEventListener('click', function(){
+  var miss = G.need.filter(function(k){ return !G.place[k]; });
+  if (miss.length) { fb('gFb', false, 'Es sind noch ' + miss.length + ' Felder leer.'); return; }
+  var n = 0;
+  $$('.zone', $('gSvg')).forEach(function(z){ var k = z.getAttribute('data-z'), ok = G.place[k] === gTruth(k); if (ok) n++; var r = z.querySelector('rect'); r.setAttribute('stroke', ok ? '#15803d' : '#b91c1c'); r.setAttribute('fill', ok ? '#ecfdf3' : '#fef2f2'); r.removeAttribute('stroke-dasharray'); });
+  var o = G.o, extra = ' Die Reaktion ist ' + (o.exo ? '<b>exotherm</b> (Produkte tiefer, ΔE<sub>i</sub> negativ)' : '<b>endotherm</b> (Produkte höher, ΔE<sub>i</sub> positiv)') + '.';
+  if (o.cat) extra += ' Der rote Pfeil zeigt die Aktivierungsenergie <b>' + o.eaFor + '</b> Katalysator. Die Kurve mit Katalysator ist die mit dem <b>niedrigeren</b> Energieberg, egal ob sie gestrichelt oder durchgezogen ist.';
+  if (n === G.need.length) fb('gFb', true, 'Alles richtig!' + extra);
+  else fb('gFb', false, n + ' von ' + G.need.length + ' Feldern richtig. Rote Felder antippen, um sie zu leeren.' + ' Tipp: E<sub>A</sub> beginnt am Edukt-Niveau und endet am höchsten Punkt; ΔE<sub>i</sub> verbindet Edukt- und Produkt-Niveau.');
+});
+function gSolve(){ G.need.forEach(function(k){ G.place[k] = gTruth(k); }); G.sel = null; gChips(); $('gCheck').click(); }
+$('gSol').addEventListener('click', gSolve);
+$('gNew').addEventListener('click', gNew);
+addSolver(2, gSolve);
+
+/* ================= Werkzeug 8: Vergleichsversuch ================= */
+var VS = [
+  { s: 'Lässt man Wasserstoff aus einer Düse auf ein Platinnetz strömen, entzündet er sich an der Luft von selbst.', h: 'Das Platin beschleunigt die Reaktion von Wasserstoff mit Sauerstoff.',
+    a: ['gleicher Wasserstoffstrom auf ein gleich großes Netz aus Glasfasern statt Platin', 'gleicher Wasserstoffstrom auf das Platinnetz, das vorher stark erhitzt wurde', 'doppelt so starker Wasserstoffstrom auf ein gleich großes Platinnetz', 'gleicher Wasserstoffstrom auf ein Glasfasernetz in reinem Sauerstoff'],
+    b: ['Am Glasfasernetz entzündet sich der Wasserstoff nicht.', 'Am Glasfasernetz entzündet sich der Wasserstoff sofort.', 'Das Glasfasernetz wird bei der Reaktion verbraucht.', 'Am Glasfasernetz entsteht mehr Wasser als am Platin.'],
+    w: 'Nur das Material des Netzes wird verändert. Ohne Katalysator ist die Aktivierungsenergie zu hoch, der Wasserstoff entzündet sich nicht. Die letzte Möglichkeit ändert zwei Bedingungen gleichzeitig (Netz und Gas), dann weißt du nicht, woran ein Unterschied liegt.' },
+  { s: 'Kaut man ein Stück Brot lange, schmeckt es süß. Hinweis: Iod-Lösung färbt Stärke blau-schwarz, Malzzucker nicht.', h: 'Ein Enzym im Speichel spaltet die Stärke des Brotes in Malzzucker.',
+    a: ['Stärkelösung mit Wasser statt Speichel, gleiche Menge, Temperatur und Zeit', 'Stärkelösung mit doppelt so viel Speichel, gleiche Temperatur und Zeit', 'Stärkelösung mit Speichel, aber halb so lange Wartezeit vor dem Test', 'Zuckerlösung mit Wasser statt Speichel, dazu eine höhere Temperatur'],
+    b: ['Mit Speichel verschwindet die Blaufärbung, mit Wasser bleibt sie.', 'In beiden Gläsern verschwindet die Blaufärbung gleich schnell.', 'In beiden Gläsern bleibt die blau-schwarze Färbung erhalten.', 'Mit Wasser verschwindet die Blaufärbung, mit Speichel bleibt sie.'],
+    w: 'Nur der Speichel wird durch Wasser ersetzt. Wenn das Enzym (Amylase) die Stärke spaltet, ist im Glas mit Speichel keine Stärke mehr nachweisbar, im Glas mit Wasser schon.' },
+  { s: 'Eine Brausetablette reagiert in einem Glas Wasser. Es sprudelt.', h: 'Die Reaktion nimmt Energie aus dem Wasser auf.',
+    a: ['zweites Glas mit gleich viel Wasser gleicher Temperatur, aber ohne Tablette', 'zweites Glas mit doppelt so viel Wasser gleicher Temperatur und einer Tablette', 'zweites Glas mit gleich viel warmem Wasser und ebenfalls einer Tablette', 'zweites Glas mit gleich viel Wasser gleicher Temperatur und zwei Tabletten'],
+    b: ['Das Glas mit Tablette ist danach kälter als das Vergleichsglas.', 'Das Glas mit Tablette ist danach wärmer als das Vergleichsglas.', 'Beide Gläser haben danach genau dieselbe Temperatur.', 'Das Vergleichsglas kühlt sich stärker ab als das andere Glas.'],
+    w: 'Das Vergleichsglas ohne Tablette zeigt, wie sich die Temperatur ohne Reaktion verhält. Ist das Glas mit Tablette kälter, hat die Reaktion Energie aufgenommen: endotherm.' },
+  { s: 'Eine Kerze brennt auf dem Tisch.', h: 'Die Kerze braucht zum Brennen Sauerstoff aus der Luft.',
+    a: ['gleiche Kerze unter einem umgedrehten Glas, sonst alles gleich', 'gleiche Kerze an einem windigen Ort ohne Glas brennen lassen', 'dickere Kerze unter einem umgedrehten Glas brennen lassen', 'gleiche Kerze mit längerem Docht frei brennen lassen'],
+    b: ['Die Kerze unter dem Glas erlischt nach kurzer Zeit.', 'Die Kerze unter dem Glas brennt heller als vorher.', 'Beide Kerzen brennen gleich lange weiter.', 'Die Kerze ohne Glas erlischt nach kurzer Zeit.'],
+    w: 'Unter dem Glas ist die Luftzufuhr begrenzt, sonst ist alles gleich. Ist der Sauerstoff unter dem Glas verbraucht, erlischt die Kerze. Bei der dickeren Kerze änderst du zwei Dinge gleichzeitig.' },
+  { s: 'Eine Brausetablette löst sich in warmem Wasser auf.', h: 'In warmem Wasser reagiert eine Brausetablette schneller als in kaltem.',
+    a: ['gleiche Tablette in gleich viel kaltem statt warmem Wasser', 'halbe Tablette in gleich viel kaltem statt warmem Wasser', 'gleiche Tablette in doppelt so viel warmem Wasser', 'gleiche Tablette in gleich viel warmem Wasser mit Zucker'],
+    b: ['Im kalten Wasser dauert es länger, bis die Tablette weg ist.', 'Im kalten Wasser ist die Tablette schneller vollständig weg.', 'In beiden Gläsern dauert die Reaktion genau gleich lang.', 'Im kalten Wasser entsteht dabei kein Gas aus der Tablette.'],
+    w: 'Nur die Temperatur wird verändert. Bei der halben Tablette änderst du zwei Dinge, dann kannst du einen Unterschied nicht eindeutig der Temperatur zuordnen.' }
+];
+var V = {};
+function optList(host, name, opts){
+  host.innerHTML = opts.map(function(o, i){ return '<label class="opt"><input type="radio" name="' + name + '" value="' + o.k + '"><span>' + o.t + '</span></label>'; }).join('');
+}
+function vNew(){
+  var s = pick(VS); V = { s: s };
+  $('vScen').innerHTML = '<b>Beobachtung:</b> ' + s.s + '<br><b>Vermutung:</b> „' + s.h + '“';
+  optList($('vA'), 'vA', shuffle(s.a.map(function(t, i){ return { t: t, k: i }; })));
+  optList($('vB'), 'vB', shuffle(s.b.map(function(t, i){ return { t: t, k: i }; })));
+  clearFb('vFb');
+}
+function vMark(name, host){
+  var r = host.querySelector('input:checked'); if (!r) return null;
+  $$('.opt', host).forEach(function(l){ var inp = l.querySelector('input'); l.className = 'opt' + (inp.checked ? (inp.value === '0' ? ' right' : ' wrong') : ''); });
+  return r.value === '0';
+}
+$('vCheck').addEventListener('click', function(){
+  var a = vMark('vA', $('vA')), b = vMark('vB', $('vB'));
+  if (a === null || b === null) { fb('vFb', false, 'Beantworte a) und b).'); return; }
+  if (a && b) fb('vFb', true, 'Richtig! ' + V.s.w);
+  else fb('vFb', false, (a ? 'a) stimmt. ' : 'a) stimmt noch nicht: Es darf genau eine Bedingung anders sein, nämlich die aus der Vermutung. ') + (b ? 'b) stimmt.' : 'b) stimmt noch nicht: Was müsste passieren, wenn die Vermutung richtig ist?'));
+});
+function vSolve(){ ['vA', 'vB'].forEach(function(n){ $$('input', $(n)).forEach(function(i){ i.checked = i.value === '0'; }); vMark(n, $(n)); }); fb('vFb', true, 'Lösung: ' + V.s.w); }
+$('vSol').addEventListener('click', vSolve);
+$('vNew').addEventListener('click', vNew);
+addSolver(3, vSolve);
+
+/* ================= Aussagen beurteilen ================= */
+var BU = [
+  { who: 'Lukas', a: 'Wenn ein Holzscheit im Kamin verbrennt, wird Materie vernichtet. Übrig bleibt ja nur ein kleines Häufchen Asche.',
+    k: ['Teilzustimmung: Die Asche wiegt tatsächlich viel weniger als das Holz.', 'Erklärung: Die Produkte Kohlenstoffdioxid und Wasserdampf sind gasförmig und entweichen (offenes System).', 'Modell: Die Atome werden nur umgruppiert, keines wird vernichtet (Erhaltung der Masse).', 'Klares Urteil: Die Aussage ist falsch.'],
+    l: 'Lukas hat recht, dass die Asche viel leichter ist als das Holz. Materie wird aber nicht vernichtet: Beim Verbrennen entstehen die gasförmigen Produkte Kohlenstoffdioxid und Wasserdampf, die im offenen Kamin in die Luft entweichen. Die Atome werden nur umgruppiert, keines verschwindet. Würde man das Holz in einem geschlossenen System verbrennen, bliebe die Gesamtmasse gleich. Die Aussage ist also falsch.' },
+  { who: 'Mia', a: 'Eisenwolle wird beim Glühen schwerer, weil die Wärme in der Eisenwolle gespeichert und mitgewogen wird.',
+    k: ['Teilzustimmung: Die Eisenwolle wird tatsächlich schwerer.', 'Erklärung: Eisen reagiert mit Sauerstoff aus der Luft; der Sauerstoff wird im Eisenoxid gebunden.', 'Wärme ist Energie und hat für die Waage keine messbare Masse (auch nach dem Abkühlen bleibt das Produkt schwerer).', 'Klares Urteil: Die Begründung ist falsch.'],
+    l: 'Mia beobachtet richtig, dass die Eisenwolle schwerer wird. Die Begründung stimmt aber nicht: Das Eisen reagiert mit Sauerstoff aus der Luft zu Eisenoxid. Die Sauerstoff-Atome kommen im offenen System hinzu und werden mitgewogen. Wärme ist Energie und hat für die Waage keine messbare Masse; auch nach dem Abkühlen ist das Eisenoxid schwerer als die Eisenwolle vorher. Mias Erklärung ist also falsch.' },
+  { who: 'Tom', a: 'Eine Kerze muss man anzünden. Sie braucht also Energie, deshalb ist das Verbrennen von Kerzenwachs eine endotherme Reaktion.',
+    k: ['Teilzustimmung: Zum Start braucht die Reaktion Energie, die Aktivierungsenergie.', 'Endotherm hieße: Es muss ständig Energie zugeführt werden.', 'Die Kerze brennt nach dem Anzünden von alleine weiter und gibt Wärme und Licht ab: exotherm, E<sub>i</sub>(Edukte) &gt; E<sub>i</sub>(Produkte).', 'Klares Urteil: Die Aussage ist falsch.'],
+    l: 'Tom hat recht, dass man zum Start Energie braucht. Das ist aber nur die Aktivierungsenergie. Endotherm wäre die Reaktion, wenn ständig Energie zugeführt werden müsste. Die Kerze brennt nach dem Anzünden von alleine weiter und gibt Wärme und Licht an die Umgebung ab. Die Edukte haben also mehr innere Energie als die Produkte, ΔE<sub>i</sub> ist negativ, die Reaktion ist exotherm. Toms Aussage ist falsch.' },
+  { who: 'Sara', a: 'Mit einem Katalysator braucht eine Reaktion gar keine Aktivierungsenergie mehr. Deshalb läuft sie auch schneller ab.',
+    k: ['Teilzustimmung: Mit Katalysator läuft die Reaktion schneller bzw. leichter ab.', 'Der Katalysator senkt die Aktivierungsenergie, aber nicht auf null: Es bleibt ein (niedrigerer) Energieberg.', 'Edukt- und Produkt-Niveau und damit ΔE<sub>i</sub> bleiben gleich; der Katalysator wird nicht verbraucht.', 'Klares Urteil: Die Aussage ist teilweise richtig, im ersten Teil aber falsch.'],
+    l: 'Sara hat recht, dass die Reaktion mit Katalysator schneller abläuft. Falsch ist aber, dass keine Aktivierungsenergie mehr nötig ist: Der Katalysator senkt die Aktivierungsenergie nur, im Energiediagramm bleibt ein niedrigerer Energieberg. Die innere Energie der Edukte und Produkte und damit die Reaktionsenergie ändern sich nicht, und der Katalysator wird nicht verbraucht. Saras Aussage ist deshalb im ersten Teil falsch.' }
+];
+$('beurteilen').innerHTML = BU.map(function(b, i){
+  return '<div class="card"><h3>Aussage ' + (i + 1) + ': ' + b.who + '</h3><div class="scen">„' + b.a + '“</div>' +
+    '<p><b>Beurteile</b> die Aussage in ganzen Sätzen.</p><textarea class="long" id="bu' + i + '" placeholder="Was stimmt? Was ist falsch und warum? Dein Urteil …"></textarea>' +
+    '<div class="row"><span class="cnt" id="bc' + i + '">0 Zeichen · ab 25 Zeichen kannst du vergleichen</span><button id="bb' + i + '" disabled>Kriterien und Beispiellösung zeigen</button></div>' +
+    '<div class="sol" id="bs' + i + '"><b>Hake ab, was in deiner Antwort steckt:</b>' + b.k.map(function(k){ return '<label class="chk"><input type="checkbox"><span>' + k + '</span></label>'; }).join('') +
+    '<p><b>Beispiellösung:</b> ' + b.l + '</p></div></div>';
+}).join('');
+BU.forEach(function(b, i){
+  var ta = $('bu' + i);
+  ta.addEventListener('input', function(){ var n = ta.value.trim().length; $('bc' + i).textContent = n + ' Zeichen' + (n < 25 ? ' · ab 25 Zeichen kannst du vergleichen' : ''); $('bb' + i).disabled = n < 25; });
+  $('bb' + i).addEventListener('click', function(){ $('bs' + i).classList.add('on'); });
+  addSolver(3, function(){ $('bb' + i).disabled = false; $('bs' + i).classList.add('on'); });
+});
+
+/* ================= Testtrainer ================= */
+var KAP = [
+  ['Offene und geschlossene Systeme', 'Werkzeug 1 (Waage-Vorhersage)', 1],
+  ['Erhaltung der Masse und Teilchen', 'Werkzeug 2 und 3 (Massen, Teilchenbilder)', 1],
+  ['Exotherm und endotherm', 'Werkzeug 4 und 5 (Beobachtungen, ΔEi)', 2],
+  ['Aktivierungsenergie und Katalysator', 'Werkzeug 6 und 7 (Energieberg, Diagramm)', 2]
+];
+/* t: sc | mc | tf ; a: Index (sc), Indexliste (mc), true/false (tf); erste Option bei sc ist NICHT automatisch richtig */
+var POOL = [
+  // ---------- Kapitel 0
+  [0, 'sc', 'Welches Beispiel ist ein geschlossenes System?', ['eine fest zugeschraubte Flasche mit Brausetablette', 'ein Grillfeuer mit Holzkohle draußen im Garten', 'ein Teelicht, das auf einem Teller brennt', 'ein offenes Glas mit sprudelndem Brausewasser'], 0, 'Nur in der zugeschraubten Flasche kann kein Stoff ein- oder austreten.'],
+  [0, 'sc', 'Eisenwolle glüht offen auf einer Waage. Was zeigt die Waage danach an?', ['eine größere Masse, weil Sauerstoff gebunden wird', 'eine kleinere Masse, weil Eisen-Atome verbrennen', 'dieselbe Masse, weil keine Gase entstehen können', 'eine kleinere Masse, weil Wärme abgegeben wird'], 0, 'Sauerstoff aus der Luft wird im Eisenoxid gebunden und kommt zur Masse hinzu.'],
+  [0, 'tf', 'In einem geschlossenen System kann die Gesamtmasse bei einer Reaktion zunehmen.', null, false, 'Im geschlossenen System kommt kein Stoff hinzu und keiner entweicht. Die Gesamtmasse bleibt gleich.'],
+  [0, 'sc', 'Ein Grillanzünder verbrennt offen auf der Waage. Die Anzeige nimmt ab, weil …', ['gasförmige Produkte in die Luft entweichen', 'die Atome beim Verbrennen zerstört werden', 'Wärme und Licht Masse mit sich nehmen', 'die heiße Flamme die Waage nach oben drückt'], 0, 'Die Produkte (Kohlenstoffdioxid, Wasserdampf) sind gasförmig und entweichen. Sie werden nicht mehr mitgewogen.'],
+  [0, 'mc', 'Welche Aussagen über offene Systeme sind richtig? (mehrere richtig)', ['Stoffe können mit der Umgebung ausgetauscht werden.', 'Die Anzeige der Waage kann sich verändern.', 'Gase aus der Luft können in Produkte eingebaut werden.', 'Der Satz von der Erhaltung der Masse gilt dort nicht.'], [0, 1, 2], 'Der Satz gilt bei jeder Reaktion. Im offenen System misst die Waage nur nicht alle beteiligten Stoffe mit.'],
+  [0, 'tf', 'Ein Luftballon, der dicht über einen Kolben gezogen wird, macht aus einem offenen ein geschlossenes System.', null, true, 'Gase können nicht mehr entweichen, sie sammeln sich im Ballon.'],
+  [0, 'sc', 'Kalkstein wird offen stark erhitzt. Es entstehen fester Branntkalk und Kohlenstoffdioxid. Die Masse des Feststoffs …', ['nimmt ab, weil ein Gas entweicht', 'nimmt zu, weil Sauerstoff gebunden wird', 'bleibt gleich, weil Feststoffe entstehen', 'nimmt ab, weil Kalk-Atome verdampfen'], 0, 'Das gasförmige Kohlenstoffdioxid entweicht, zurück bleibt der leichtere Branntkalk.'],
+  [0, 'tf', 'Gase haben eine Masse, auch wenn man sie nicht sieht.', null, true, 'Auch Gase bestehen aus Atomen, die eine Masse haben.'],
+  [0, 'sc', 'Ein Streichholz brennt in einem dicht verschlossenen Glas ab. Die Waage zeigt danach …', ['dieselbe Masse wie vor dem Abbrennen', 'eine kleinere Masse als vor dem Abbrennen', 'eine größere Masse als vor dem Abbrennen', 'zuerst weniger, dann wieder mehr Masse'], 0, 'Geschlossenes System: Die Gase bleiben im Glas, die Gesamtmasse bleibt gleich.'],
+  [0, 'sc', 'Holz bindet beim Verbrennen Sauerstoff. Warum zeigt die Waage trotzdem weniger an?', ['Die Produkte sind größtenteils gasförmig und entweichen.', 'Sauerstoff besitzt keine Masse, die man messen kann.', 'Die Holz-Atome verschwinden beim Verbrennen teilweise.', 'Die Asche gibt beim Abkühlen Sauerstoff an die Luft ab.'], 0, 'Die gasförmigen Produkte nehmen auch den gebundenen Sauerstoff mit in die Luft.'],
+  // ---------- Kapitel 1
+  [1, 'sc', 'Warum bleibt die Gesamtmasse im geschlossenen System gleich?', ['Atome werden nur umgruppiert, ihre Anzahl bleibt gleich.', 'Neue Atome gleichen verlorene Atome genau wieder aus.', 'Die Teilchen der Edukte bleiben unverändert erhalten.', 'Die Energie der Reaktion gleicht die Masse wieder aus.'], 0, 'Dalton: Atome werden weder zerstört noch neu gebildet, sie ordnen sich nur neu an.'],
+  [1, 'sc', '8 g Wasserstoff reagieren im geschlossenen Gefäß vollständig mit Sauerstoff. Es entstehen 72 g Wasser. Wie viel Sauerstoff hat reagiert?', ['64 g', '80 g', '9 g', '72 g'], 0, '72 g − 8 g = 64 g.'],
+  [1, 'tf', 'Bei einer chemischen Reaktion entstehen neue Atome.', null, false, 'Es entstehen neue Stoffe, aber keine neuen Atome. Die Atome werden nur umgruppiert.'],
+  [1, 'sc', 'Wer hat den Satz von der Erhaltung der Masse formuliert?', ['Lavoisier', 'Mendelejew', 'Hofmann', 'Döbereiner'], 0, 'Antoine Lavoisier, 18. Jahrhundert.'],
+  [1, 'sc', '27 g Wasser werden im geschlossenen Gefäß vollständig zerlegt. Es entstehen 3 g Wasserstoff. Wie viel Sauerstoff entsteht?', ['24 g', '30 g', '9 g', '27 g'], 0, '27 g − 3 g = 24 g.'],
+  [1, 'sc', 'Vor einer Reaktion zeigt ein Teilchenbild 6 Wasserstoff-Atome und 3 Sauerstoff-Atome. Wie viele sind es danach?', ['6 Wasserstoff- und 3 Sauerstoff-Atome', '3 Wasserstoff- und 6 Sauerstoff-Atome', '6 Wasserstoff- und 6 Sauerstoff-Atome', '9 Atome eines neuen, dritten Elements'], 0, 'Anzahl und Sorte der Atome bleiben gleich.'],
+  [1, 'mc', 'Was bleibt bei einer chemischen Reaktion im geschlossenen System erhalten? (mehrere richtig)', ['die Anzahl der Atome jeder Sorte', 'die Gesamtmasse aller beteiligten Stoffe', 'die Atomsorten, also die Elemente', 'die Stoffe mit ihren Eigenschaften'], [0, 1, 2], 'Die Stoffe ändern sich: Es entstehen neue Stoffe mit neuen Eigenschaften.'],
+  [1, 'tf', 'Im Atommodell nach Dalton sind die Atome eines Elements untereinander gleich, Atome verschiedener Elemente unterscheiden sich in Masse und Größe.', null, true, 'So hat Dalton die Atome beschrieben.'],
+  [1, 'sc', 'Kohlenstoff verbrennt im geschlossenen Gefäß vollständig: 6 g Kohlenstoff + 16 g Sauerstoff → ? g Kohlenstoffdioxid', ['22 g', '10 g', '44 g', '16 g'], 0, '6 g + 16 g = 22 g.'],
+  [1, 'sc', 'Ein Teilchenbild zeigt nach der Reaktion alle Atome von vorher, aber jedes einzeln. Was ist falsch daran?', ['Die Atome müssten zu Produkt-Teilchen verbunden sein.', 'Die Anzahl der Atome stimmt nicht mit vorher überein.', 'Einzelne Atome müssten im Modell größer gezeichnet sein.', 'Atome dürfen ihre Lage bei Reaktionen nicht verändern.'], 0, 'Bei der Reaktion werden die Atome zu neuen Teilchen umgruppiert, sie bleiben nicht einzeln.'],
+  // ---------- Kapitel 2
+  [2, 'sc', 'Eine Kerze brennt und gibt Wärme und Licht ab. Die Reaktion ist …', ['exotherm, weil Energie an die Umgebung abgegeben wird', 'endotherm, weil Energie an die Umgebung abgegeben wird', 'exotherm, weil Energie aus der Umgebung aufgenommen wird', 'endotherm, weil sie mit einem Streichholz gestartet wird'], 0, 'Energie wird abgegeben: exotherm. Das Streichholz liefert nur die Aktivierungsenergie.'],
+  [2, 'sc', 'E<sub>i</sub>(Edukte) = 250 kJ, E<sub>i</sub>(Produkte) = 400 kJ. Was gilt?', ['ΔE<sub>i</sub> = +150 kJ, endotherm', 'ΔE<sub>i</sub> = −150 kJ, exotherm', 'ΔE<sub>i</sub> = +150 kJ, exotherm', 'ΔE<sub>i</sub> = −150 kJ, endotherm'], 0, '400 kJ − 250 kJ = +150 kJ. Positiv heißt endotherm.'],
+  [2, 'tf', 'Bei einer exothermen Reaktion besitzen die Produkte mehr innere Energie als die Edukte.', null, false, 'Exotherm: E<sub>i</sub>(Edukte) &gt; E<sub>i</sub>(Produkte), die Differenz wird abgegeben.'],
+  [2, 'sc', 'Im Hofmann\'schen Wasserzersetzer läuft die Zerlegung von Wasser nur, solange Strom fließt. Sie ist …', ['endotherm, weil ständig Energie zugeführt werden muss', 'exotherm, weil dabei zwei verschiedene Gase entstehen', 'endotherm, weil Wasser bei Raumtemperatur flüssig ist', 'exotherm, weil das entstehende Knallgas explosiv ist'], 0, 'Ständige Energiezufuhr nötig: endotherm.'],
+  [2, 'sc', 'In welcher Einheit gibt man die innere Energie an?', ['kJ', 'g', '°C', 'mL'], 0, 'Energie wird in Joule bzw. Kilojoule angegeben.'],
+  [2, 'mc', 'Woran erkennst du eine exotherme Reaktion? (mehrere richtig)', ['Die Umgebung wird bei der Reaktion wärmer.', 'ΔE<sub>i</sub> hat ein negatives Vorzeichen.', 'Sie läuft nach dem Start ohne Heizen weiter.', 'Die Produkte liegen im Diagramm höher.'], [0, 1, 2], 'Bei exothermen Reaktionen liegen die Produkte im Energiediagramm tiefer als die Edukte.'],
+  [2, 'tf', 'Eine Brausetablette reagiert in Wasser, das Wasser wird dabei kälter. Die Reaktion ist endotherm.', null, true, 'Die Reaktion nimmt Energie aus dem Wasser auf.'],
+  [2, 'sc', 'ΔE<sub>i</sub> = E<sub>i</sub>(Produkte) − E<sub>i</sub>(Edukte). Bei einer exothermen Reaktion ist ΔE<sub>i</sub> …', ['negativ', 'positiv', 'null', 'gleich E<sub>A</sub>'], 0, 'Die Produkte haben weniger innere Energie, also ergibt die Differenz einen negativen Wert.'],
+  [2, 'sc', 'Diiodpentaoxid zerfällt nur, solange man es erhitzt. Ohne Brenner stoppt die Reaktion. Daraus folgt:', ['Die Reaktion ist endotherm.', 'Die Reaktion ist exotherm.', 'Es gibt keine Aktivierungsenergie.', 'Es entsteht dabei kein neuer Stoff.'], 0, 'Die Reaktion braucht ständig Energie aus der Umgebung.'],
+  [2, 'sc', 'Jede chemische Reaktion ist verbunden mit …', ['einem Stoffumsatz und einem Energieumsatz', 'einem Stoffumsatz, aber ohne Energieumsatz', 'einem Energieumsatz, aber ohne Stoffumsatz', 'einem Verlust an Masse und einem Energieumsatz'], 0, 'Es entstehen neue Stoffe, und es wird Energie abgegeben oder aufgenommen. Masse geht nicht verloren.'],
+  // ---------- Kapitel 3
+  [3, 'sc', 'Warum entzündet sich ein Streichholz nicht von selbst?', ['Es braucht zum Start die Aktivierungsenergie.', 'Die Reaktion ist endotherm und braucht Energie.', 'Die Reaktionsenergie des Kopfes ist zu klein.', 'Ein Katalysator fehlt im Streichholzkopf.'], 0, 'Erst die Reibung liefert die Aktivierungsenergie; danach brennt es exotherm weiter.'],
+  [3, 'sc', 'Was bewirkt ein Katalysator?', ['Er senkt die Aktivierungsenergie der Reaktion.', 'Er senkt die Reaktionsenergie der Reaktion.', 'Er erhöht die innere Energie der Produkte.', 'Er liefert die Aktivierungsenergie selbst.'], 0, 'Der Energieberg wird niedriger, die Reaktion läuft leichter und schneller ab.'],
+  [3, 'tf', 'Ein Katalysator wird bei der Reaktion verbraucht.', null, false, 'Ein Katalysator wird weder verbraucht noch verändert.'],
+  [3, 'tf', 'Mit Katalysator wird bei einer exothermen Reaktion gleich viel Energie frei wie ohne Katalysator.', null, true, 'Edukt- und Produkt-Niveau bleiben gleich, also auch ΔE<sub>i</sub>.'],
+  [3, 'sc', 'Im Energiediagramm reicht die Aktivierungsenergie …', ['vom Edukt-Niveau bis zum höchsten Punkt', 'vom Produkt-Niveau bis zum höchsten Punkt', 'vom Edukt-Niveau bis zum Produkt-Niveau', 'vom Nullpunkt bis zum höchsten Punkt'], 0, 'Edukt-Niveau → Gipfel des Energiebergs.'],
+  [3, 'sc', 'Die Amylase im Mundspeichel ist …', ['ein Enzym, das Stärke in Malzzucker spaltet', 'ein Edukt, das mit Stärke zu Zucker reagiert', 'ein Enzym, das aus Malzzucker Stärke aufbaut', 'ein Produkt, das beim Kauen von Brot entsteht'], 0, 'Enzyme sind Biokatalysatoren.'],
+  [3, 'sc', 'Chlorknallgas explodiert, wenn helles Licht darauf fällt. Das Licht …', ['liefert die Aktivierungsenergie', 'wirkt als Katalysator der Reaktion', 'liefert die gesamte Reaktionsenergie', 'macht die Reaktion zu einer endothermen'], 0, 'Licht ist hier die Startenergie; danach läuft die exotherme Reaktion explosionsartig ab.'],
+  [3, 'mc', 'Was bleibt gleich, wenn man einen Katalysator einsetzt? (mehrere richtig)', ['die innere Energie der Edukte', 'die innere Energie der Produkte', 'die Reaktionsenergie ΔE<sub>i</sub>', 'die Höhe des Energiebergs'], [0, 1, 2], 'Nur der Energieberg (die Aktivierungsenergie) wird niedriger.'],
+  [3, 'sc', 'Platin bringt Wasserstoff und Sauerstoff bei Raumtemperatur zur Reaktion. Nach dem Versuch ist das Platin …', ['unverändert und erneut einsetzbar', 'teilweise zu Wasser umgewandelt', 'durch die Reaktion leichter geworden', 'vollständig zu Platinoxid verbrannt'], 0, 'Ein Katalysator geht unverändert aus der Reaktion hervor.'],
+  [3, 'tf', 'Auch endotherme Reaktionen haben eine Aktivierungsenergie.', null, true, 'Auch dort muss zum Start erst ein Energieberg überwunden werden.']
+];
+var Q = { list: [], ans: [], score: [] };
+function qStart(){
+  var per = [0, 1, 2, 3].map(function(k){ return shuffle(POOL.filter(function(p){ return p[0] === k; })).slice(0, 5); });
+  Q.list = shuffle([].concat.apply([], per)).map(function(p){
+    var o = p[1] === 'tf' ? [{ t: 'richtig', k: true }, { t: 'falsch', k: false }] : shuffle(p[3].map(function(t, i){ return { t: t, k: i }; }));
+    return { kap: p[0], typ: p[1], q: p[2], o: o, a: p[4], why: p[5] };
+  });
+  Q.score = Q.list.map(function(){ return null; });
+  $('qRes').innerHTML = '';
+  $('qHost').innerHTML = Q.list.map(function(x, i){
+    var typTxt = { sc: 'Einfachauswahl', mc: 'Mehrfachauswahl', tf: 'Richtig oder falsch?' }[x.typ];
+    return '<div class="qcard" id="qc' + i + '"><div class="meta">Frage ' + (i + 1) + ' von ' + Q.list.length + ' · ' + typTxt + '</div><div class="qt">' + x.q + '</div>' +
+      x.o.map(function(o, j){ return '<label class="opt"><input type="' + (x.typ === 'mc' ? 'checkbox' : 'radio') + '" name="q' + i + '" data-j="' + j + '"><span>' + o.t + '</span></label>'; }).join('') +
+      (x.typ === 'mc' ? '<button class="primary" data-lock="' + i + '">Antwort festlegen</button>' : '') + '<div class="fb" id="qf' + i + '"></div></div>';
+  }).join('');
+  $('qInfo').textContent = '0 von ' + Q.list.length + ' beantwortet';
+  $('qStart').textContent = 'Neue Fragen';
+}
+function isRight(x, o){ return x.typ === 'tf' ? o.k === x.a : (x.typ === 'sc' ? o.k === x.a : x.a.indexOf(o.k) >= 0); }
+function qLock(i){
+  var x = Q.list[i], card = $('qc' + i), inputs = $$('input', card);
+  var chosen = inputs.filter(function(inp){ return inp.checked; }).map(function(inp){ return +inp.getAttribute('data-j'); });
+  if (!chosen.length) return;
+  inputs.forEach(function(inp){ inp.disabled = true; });
+  var btn = card.querySelector('[data-lock]'); if (btn) btn.remove();
+  var pts;
+  if (x.typ === 'mc') {
+    var n = x.a.length, good = 0, bad = 0;
+    chosen.forEach(function(j){ if (isRight(x, x.o[j])) good++; else bad++; });
+    pts = Math.max(0, (good - bad) / n);
+  } else pts = isRight(x, x.o[chosen[0]]) ? 1 : 0;
+  Q.score[i] = pts;
+  $$('.opt', card).forEach(function(l, j){ var r = isRight(x, x.o[j]), c = chosen.indexOf(j) >= 0; l.className = 'opt' + (c ? (r ? ' right' : ' wrong') : (r ? ' miss' : '')); });
+  var f = $('qf' + i);
+  f.className = 'fb ' + (pts === 1 ? 'good' : 'bad');
+  f.innerHTML = (pts === 1 ? 'Richtig. ' : (pts > 0 ? 'Teilweise richtig (' + fmt(pts) + ' Punkte). ' : 'Leider falsch. ')) + x.why;
+  var done = Q.score.filter(function(s){ return s !== null; }).length;
+  $('qInfo').textContent = done + ' von ' + Q.list.length + ' beantwortet';
+  if (done === Q.list.length) qResult();
+}
+$('qHost').addEventListener('change', function(e){
+  var inp = e.target; if (inp.tagName !== 'INPUT' || inp.type !== 'radio') return;
+  qLock(+inp.name.slice(1));
+});
+$('qHost').addEventListener('click', function(e){ var b = e.target.closest('[data-lock]'); if (b) qLock(+b.getAttribute('data-lock')); });
+function rightText(x){ return x.typ === 'tf' ? (x.a ? 'richtig' : 'falsch') : (x.typ === 'sc' ? x.o.filter(function(o){ return o.k === x.a; })[0].t : x.o.filter(function(o){ return x.a.indexOf(o.k) >= 0; }).map(function(o){ return o.t; }).join(' · ')); }
+function qResult(){
+  var tot = Q.score.reduce(function(a, b){ return a + b; }, 0), per = [0, 0, 0, 0], max = [0, 0, 0, 0];
+  Q.list.forEach(function(x, i){ per[x.kap] += Q.score[i]; max[x.kap] += 1; });
+  var worst = 0; per.forEach(function(p, k){ if (p / max[k] < per[worst] / max[worst]) worst = k; });
+  var wrong = Q.list.map(function(x, i){ return [x, i]; }).filter(function(z){ return Q.score[z[1]] < 1; });
+  var h = '<div class="card"><h2>Auswertung</h2><div class="score">' + fmt(tot) + ' von ' + Q.list.length + ' Punkten</div>';
+  h += KAP.map(function(k, i){ return '<div class="barrow"><span>' + k[0] + '</span><div class="bar"><i style="width:' + Math.round(100 * per[i] / max[i]) + '%"></i></div><span>' + fmt(per[i]) + '/' + max[i] + '</span></div>'; }).join('');
+  if (per[worst] < max[worst]) h += '<div class="merke"><b>Übungstipp</b>Am meisten Punkte verloren hast du bei „' + KAP[worst][0] + '“. Übe mit ' + KAP[worst][1] + '. <button data-goto="' + KAP[worst][2] + '">Dorthin springen</button></div>';
+  else h += '<div class="merke"><b>Stark!</b>Alles richtig. Übe jetzt noch die Aussagen unter „Wie im Test denken“, denn die Freitext-Aufgaben kann der Trainer nicht prüfen.</div>';
+  if (wrong.length) h += '<h3>Diese Fragen solltest du dir noch einmal ansehen</h3>' + wrong.map(function(z){ return '<div class="scen"><b>' + z[0].q + '</b><br>Richtig: ' + rightText(z[0]) + '<br><span class="hint">' + z[0].why + '</span></div>'; }).join('');
+  h += '<button class="primary" id="qAgain">Neue Fragen</button></div>';
+  $('qRes').innerHTML = h;
+  $('qAgain').addEventListener('click', function(){ qStart(); window.scrollTo(0, $('qHost').offsetTop - 60); });
+  var g = $('qRes').querySelector('[data-goto]'); if (g) g.addEventListener('click', function(){ go(+g.getAttribute('data-goto')); });
+  $('qRes').scrollIntoView({ behavior: 'smooth' });
+}
+$('qStart').addEventListener('click', qStart);
+function qAllRight(){
+  qStart();
+  Q.list.forEach(function(x, i){
+    if (Q.score[i] !== null) return;
+    $$('input', $('qc' + i)).forEach(function(inp, j){ inp.checked = isRight(x, x.o[j]); });
+    qLock(i);
+  });
+}
+
+/* ================= Lehrermodus (versteckt: 5x schnell auf den Titel tippen, Code: masse) ================= */
+var LEHRER_CODE = 'masse', taps = [];
+$('title').addEventListener('click', function(){
+  var now = Date.now(); taps = taps.filter(function(t){ return now - t < 2000; }); taps.push(now);
+  if (taps.length >= 5) { taps = []; if (TEACH) return; $('pinIn').value = ''; $('pinFb').textContent = ''; $('pinModal').classList.add('on'); setTimeout(function(){ $('pinIn').focus(); }, 50); }
+});
+function pinTry(){ if ($('pinIn').value.trim().toLowerCase() === LEHRER_CODE) { $('pinModal').classList.remove('on'); setTeach(true); } else $('pinFb').textContent = 'Falscher Code.'; }
+$('pinOk').addEventListener('click', pinTry);
+$('pinIn').addEventListener('keydown', function(e){ if (e.key === 'Enter') pinTry(); });
+$('pinCancel').addEventListener('click', function(){ $('pinModal').classList.remove('on'); });
+function setTeach(on){ TEACH = on; $('teachBar').classList.toggle('on', on); try { sessionStorage.setItem('lm-lernseite-me', on ? '1' : ''); } catch (e) {} }
+$('tSolve').addEventListener('click', function(){ (SOLVERS[cur] || []).forEach(function(f){ try { f(); } catch (e) {} }); });
+$('tQuiz').addEventListener('click', function(){ go(4); qAllRight(); });
+$('tOff').addEventListener('click', function(){ setTeach(false); });
+try { if (sessionStorage.getItem('lm-lernseite-me') === '1') setTeach(true); } catch (e) {}
+
+/* ================= Start ================= */
+wNew(); mNew(); tNew(); eNew(); dNew(); bDraw(); bReset(); gNew(); vNew();
+go(0);
+window.__test = { POOL: POOL, Q: Q, qStart: qStart, qAllRight: qAllRight };
+})();
+</script>
+</body>
+</html>
